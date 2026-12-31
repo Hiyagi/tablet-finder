@@ -236,3 +236,157 @@ const TABLETS = [
         ]
     }
 ];
+
+/* =========================================================
+   4. Unique Tablets Data (10 Unique Tablets from PoE2DB)
+   ========================================================= */
+const UNIQUE_TABLETS = [
+    {
+        id: 'unique_the_grand_project',
+        isUnique: true,
+        name: 'The Grand Project',
+        tradeType: 'Irradiated Tablet',
+        baseShort: 'Irradiated',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '1 use remaining',
+        implicit: 'Adds Irradiated to a Map',
+        mods: [
+            'Can only be applied to Precursor Tower Maps',
+            'Completing the Tower makes all nearby Maps accessible'
+        ]
+    },
+    {
+        id: 'unique_visions_of_paradise',
+        isUnique: true,
+        name: 'Visions of Paradise',
+        tradeType: 'Irradiated Tablet',
+        baseShort: 'Irradiated',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '1 use remaining',
+        implicit: 'Adds Irradiated to a Map',
+        mods: [
+            'If Map was not previously Irradiated, completing Map adds Irradiation instead'
+        ]
+    },
+    {
+        id: 'unique_mastered_domain',
+        isUnique: true,
+        name: 'Mastered Domain',
+        tradeType: 'Irradiated Tablet',
+        baseShort: 'Irradiated',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '1 use remaining',
+        implicit: 'Adds Irradiated to a Map',
+        mods: [
+            'Map also counts as a Water Map'
+        ]
+    },
+    {
+        id: 'unique_anoint_in_blood',
+        isUnique: true,
+        name: 'Anoint in Blood',
+        tradeType: 'Irradiated Tablet',
+        baseShort: 'Irradiated',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '3 uses remaining',
+        implicit: 'Adds Irradiated to a Map',
+        mods: [
+            'Cannot be applied to Hunting Grounds',
+            'Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements'
+        ]
+    },
+    {
+        id: 'unique_season_of_the_hunt',
+        isUnique: true,
+        name: 'Season of the Hunt',
+        tradeType: 'Overseer Tablet',
+        baseShort: 'Overseer',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '5 uses remaining',
+        implicit: 'Empowers the Map Boss of a Map',
+        mods: [
+            'Map Bosses are Hunted by Azmeri Spirits'
+        ]
+    },
+    {
+        id: 'unique_cruel_hegemony',
+        isUnique: true,
+        name: 'Cruel Hegemony',
+        tradeType: 'Overseer Tablet',
+        baseShort: 'Overseer',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '5 uses remaining',
+        implicit: 'Empowers the Map Boss of a Map',
+        mods: [
+            'Map Bosses have 1 additional Modifiers'
+        ]
+    },
+    {
+        id: 'unique_wraeclast_besieged',
+        isUnique: true,
+        name: 'Wraeclast Besieged',
+        tradeType: 'Breach Tablet',
+        baseShort: 'Breach',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '5 uses remaining',
+        implicit: 'Adds an Otherworldy Breach to a Map',
+        mods: [
+            'Breach Hives in Map have (2—5) additional waves of Hiveborn Monsters',
+            'Breaches in Map have (20—-10)% reduced Pack Size',
+            'Unstable Breaches in Map take 120 additional seconds to collapse after timer is filled',
+            'Unstable Breaches in Map spawn (2—5) additional Rare Monsters when Stabilised'
+        ]
+    },
+    {
+        id: 'unique_clear_skies',
+        isUnique: true,
+        name: 'Clear Skies',
+        tradeType: 'Delirium Tablet',
+        baseShort: 'Delirium',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '5 uses remaining',
+        implicit: 'Adds a Mirror of Delirium to a Map',
+        mods: [
+            'Delirium Fog in your Maps never dissipates',
+            'Delirium Fog in Map applies (10—-10)% reduced Deliriousness to Players'
+        ]
+    },
+    {
+        id: 'unique_freedom_of_faith',
+        isUnique: true,
+        name: 'Freedom of Faith',
+        tradeType: 'Ritual Tablet',
+        baseShort: 'Ritual',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '5 uses remaining',
+        implicit: 'Adds Ritual Altars to a Map',
+        mods: [
+            'Favours at Ritual Altars in Area costs (10—15)% increased Tribute',
+            'Can Reroll Favours at Ritual Altars in your Maps twice as many times'
+        ]
+    },
+    {
+        id: 'unique_unforeseen_consequences',
+        isUnique: true,
+        name: 'Unforeseen Consequences',
+        tradeType: 'Abyss Tablet',
+        baseShort: 'Abyss',
+        accent: '#d97706',
+        accentRgb: '217, 119, 6',
+        uses: '1 use remaining',
+        implicit: 'Adds Abysses to a Map',
+        mods: [
+            'Map contains (14—18) additional Abysses',
+            'Map is overrun by the Abyssal'
+        ]
+    }
+];

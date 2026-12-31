@@ -1,18 +1,18 @@
 # PoE 2 Tablet Trade Finder v1.0
 
-A lightweight web tool for generating **Path of Exile 2 Trade** search URLs for all 8 Endgame Tablets (`Irradiated`, `Overseer`, `Breach`, `Expedition`, `Delirium`, `Ritual`, `Abyss`, `Temple`).
+A lightweight web tool for generating **Path of Exile 2 Trade** search URLs for all 8 Endgame Tablets (`Irradiated`, `Overseer`, `Breach`, `Expedition`, `Delirium`, `Ritual`, `Abyss`, `Temple`) and all 10 **Unique Tablets**.
 
 ## Features
-- Supports all **8 Endgame Tablets** (Utility & Content categories) with individual accent themes
-- Select Prefixes and Suffixes with optional `Min` / `Max` values
+- Supports all **8 Endgame Tablets** (Utility & Content categories) and **10 Unique Tablets** with individual accent themes
+- Select Prefixes and Suffixes with optional `Min` / `Max` values (normal tablets) or inspect Unique Tablet details and open Trade search directly
 - Switch between `AND` and `COUNT` (minimum match count) search modes
 - League selector (including Custom League input)
 - Instant **Copy URL** and **Open PoE 2 Trade** buttons using native browser Gzip + Base64URL encoding
-- Bilingual UI (**EN / TH**)
+- Bilingual UI (**EN / TH**, defaults to EN on every load)
 
 ## Project Structure
 - `index.html` — Main UI, styling, and Trade URL generator logic
-- `data.js` — Game data only (`LEAGUES`, `SHARED_PREFIXES`, `SHARED_SUFFIXES`, and `TABLETS`)
+- `data.js` — Game data only (`LEAGUES`, `SHARED_PREFIXES`, `SHARED_SUFFIXES`, `TABLETS`, and `UNIQUE_TABLETS`)
 - `AGENTS.md` — Architectural rules and invariants for maintaining Trade URL compatibility
 
 ## Updating Game Data (`data.js`)

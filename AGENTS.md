@@ -34,7 +34,7 @@ Always read `index.html` and `data.js` before making changes, and strictly obey 
 
 ## Key Code Reference (`data.js` & `index.html`)
 
-- **Game data (`data.js`)**: `LEAGUES`, `DEFAULT_LEAGUE`, `SHARED_PREFIXES` (13 mods), `SHARED_SUFFIXES` (11 mods), `TABLETS` (8 tablets). Loaded via `<script src="./data.js"></script>` so `index.html` works both locally (`file://`) and on GitHub Pages.
+- **Game data (`data.js`)**: `LEAGUES`, `DEFAULT_LEAGUE`, `SHARED_PREFIXES` (13 mods), `SHARED_SUFFIXES` (11 mods), `TABLETS` (8 normal tablets), and `UNIQUE_TABLETS` (10 unique tablets). Loaded via `<script src="./data.js"></script>` so `index.html` works both locally (`file://`) and on GitHub Pages.
 - **Codec (`index.html`)**: `base64UrlToUint8Array`, `uint8ArrayToBase64Url`, `decodeTradeUrl`, `encodeTradeQuery`.
 - **Stat mapping (`index.html`)**: `extractAndMapStats`, `ensureTabletLoaded`.
-- **URL builder (`index.html`)**: `buildGeneratedUrl` (only emits real PoE 2 stat IDs matching `/^(explicit|implicit|enchant|fractured|desecrated|scourge)\./`).
+- **URL builder (`index.html`)**: `buildGeneratedUrl` (for normal tablets: only emits real PoE 2 stat IDs matching `/^(explicit|implicit|enchant|fractured|desecrated|scourge)\./`; for Unique Tablets: emits root-level `{ status, name, type, stats }`).

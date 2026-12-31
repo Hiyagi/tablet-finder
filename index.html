@@ -129,6 +129,47 @@
             box-shadow: 0 0 14px rgba(255, 94, 91, 0.4);
         }
 
+        /* Dynamic tablet-colored header gradient fade */
+        .site-header {
+            overflow: hidden;
+        }
+        .site-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(var(--accent-rgb), 0.24) 0%,
+                rgba(var(--accent-rgb), 0.11) 28%,
+                rgba(var(--accent-rgb), 0.03) 55%,
+                transparent 80%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .site-header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            pointer-events: none;
+            background: linear-gradient(
+                90deg,
+                rgba(var(--accent-rgb), 0.8) 0%,
+                rgba(var(--accent-rgb), 0.28) 38%,
+                transparent 75%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .site-header.has-theme::before,
+        .site-header.has-theme::after {
+            opacity: 1;
+        }
+
         /* Remove number input arrows */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
@@ -143,8 +184,8 @@
 <body class="pb-32 md:pb-24 antialiased selection:bg-zinc-700 selection:text-white">
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+    <header id="siteHeader" class="site-header sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
             <!-- Left: Title & Subtitle -->
             <div class="min-w-0">
                 <div class="flex items-center gap-2.5">
@@ -189,19 +230,7 @@
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
 
-        <!-- Category 1: Utility Tablets -->
-        <section>
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 id="utilityLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Utility Tablets
-                </h2>
-            </div>
-            <div id="utilityTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                <!-- Rendered by JS -->
-            </div>
-        </section>
-
-        <!-- Category 2: Content Tablets -->
+        <!-- Category 1: Content Tablets -->
         <section>
             <div class="flex items-center justify-between mb-2.5">
                 <h2 id="contentLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -213,8 +242,37 @@
             </div>
         </section>
 
+        <!-- Category 2: Utility Tablets (Irradiated, Overseer, Unique) -->
+        <section>
+            <div class="flex items-center justify-between mb-2.5">
+                <h2 id="utilityLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    Utility Tablets
+                </h2>
+            </div>
+            <div id="utilityTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Expandable Unique Tablets Picker (Shown after clicking Unique card) -->
+        <section id="uniqueListSection" class="hidden rounded-2xl border border-amber-500/25 bg-zinc-950/70 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+                <div class="left-accent-bar">
+                    <h2 id="uniqueLabel" class="text-sm font-semibold text-amber-400">
+                        Unique Tablets
+                    </h2>
+                </div>
+                <span id="uniqueCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                    10
+                </span>
+            </div>
+            <div id="uniqueTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
         <!-- Search & Action Toolbar -->
-        <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+        <section id="toolbarSection" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
             <div class="relative flex-1 max-w-xl">
                 <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
@@ -225,7 +283,7 @@
 
             <div class="flex items-center justify-between sm:justify-end gap-2">
                 <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
-                    Irradiated — 0/24 selected
+                    0 selected
                 </span>
                 <button id="clearBtn" type="button"
                         class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition">
@@ -235,7 +293,7 @@
         </section>
 
         <!-- 2-Column Modifiers Layout -->
-        <section id="modifiersContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <section id="modifiersContainer" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             <!-- Left Column: Base Prefix -->
             <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-4">
@@ -267,13 +325,18 @@
             </div>
         </section>
 
+        <!-- Unique Tablet Detail Card -->
+        <section id="uniqueDetailContainer" class="hidden">
+            <!-- Rendered by JS -->
+        </section>
+
     </main>
 
     <!-- Fixed Bottom Footer -->
-    <footer class="fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md">
+    <footer id="mainFooter" class="hidden fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-            <!-- Left: Selected count & AND/COUNT Toggle -->
-            <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
+            <!-- Left: Selected count & AND/COUNT Toggle (Normal) / Unique Info -->
+            <div id="normalFooterControls" class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
                 <div class="text-xs sm:text-sm font-medium text-zinc-300">
                     <span id="selectedCountNum" class="font-bold text-white">0</span>
                     <span id="selectedCountLabel">selected</span>
@@ -295,6 +358,11 @@
                     <input id="countMinInput" type="number" min="1" value="1"
                            class="w-14 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white text-center focus:outline-none focus:border-zinc-500">
                 </div>
+            </div>
+
+            <div id="uniqueFooterStatus" class="hidden flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-300">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-600/20 text-amber-400 border border-amber-500/40">Unique</span>
+                <span id="uniqueFooterName" class="font-semibold text-white truncate"></span>
             </div>
 
             <!-- Right: League Selector + Copy URL + Open PoE 2 Trade -->
@@ -347,6 +415,10 @@
                 subtitle: 'Select Tablet mods to generate Path of Exile 2 Trade search URLs',
                 utilityLabel: 'Utility Tablets',
                 contentLabel: 'Content Tablets',
+                uniqueLabel: 'Unique Tablets',
+                uniqueImplicitLabel: 'Base Effect',
+                uniqueModsLabel: 'Unique Modifiers',
+                uniqueHint: 'Click Copy URL or Open PoE 2 Trade below to search for this exact Unique Tablet.',
                 searchPlaceholder: 'Search mods in this tab...',
                 clearBtn: 'Clear Selection',
                 selectedWord: 'selected',
@@ -361,6 +433,10 @@
                 subtitle: 'เลือกม็อดแท็บเล็ตเพื่อสร้างลิงก์ค้นหาใน Path of Exile 2 Trade',
                 utilityLabel: 'แท็บเล็ตทั่วไป (Utility)',
                 contentLabel: 'แท็บเล็ตคอนเทนต์ (Content)',
+                uniqueLabel: 'แท็บเล็ตยูนิค (Unique Tablets)',
+                uniqueImplicitLabel: 'เอฟเฟกต์พื้นฐาน',
+                uniqueModsLabel: 'เอฟเฟกต์เฉพาะของ Unique',
+                uniqueHint: 'กดปุ่ม คัดลอก URL หรือ เปิด PoE 2 Trade ด้านล่างเพื่อค้นหา Unique Tablet ชิ้นนี้โดยตรง',
                 searchPlaceholder: 'ค้นหาม็อดในแท็บนี้...',
                 clearBtn: 'ล้างที่เลือก',
                 selectedWord: 'ที่เลือก',
@@ -377,8 +453,11 @@
            4. Application State
            ========================================================= */
         const FALLBACK_LEAGUE = typeof DEFAULT_LEAGUE !== 'undefined' ? DEFAULT_LEAGUE : 'Conquerors of Wraeclast';
+        const DEFAULT_THEME = { accent: '#fbbf24', accentRgb: '251, 191, 36' };
+        const UNIQUE_THEME = { accent: '#d97706', accentRgb: '217, 119, 6' };
         let currentLang = 'en';
-        let activeTabletId = 'irradiated';
+        let activeTabletId = null;
+        let uniqueSectionOpen = false;
         let searchMode = 'and';
         let currentLeague = localStorage.getItem('poe2_tablet_league') || FALLBACK_LEAGUE;
         let customLeagueValue = localStorage.getItem('poe2_tablet_custom_league') || '';
@@ -390,8 +469,15 @@
         /* =========================================================
            5. Utility Helpers
            ========================================================= */
+        function getAllUniqueTablets() {
+            return (typeof UNIQUE_TABLETS !== 'undefined' && Array.isArray(UNIQUE_TABLETS)) ? UNIQUE_TABLETS : [];
+        }
+
         function getActiveTablet() {
-            return TABLETS.find(t => t.id === activeTabletId) || TABLETS[0];
+            if (!activeTabletId) return null;
+            return TABLETS.find(t => t.id === activeTabletId)
+                || getAllUniqueTablets().find(t => t.id === activeTabletId)
+                || null;
         }
 
         function escapeHtml(str) {
@@ -405,8 +491,8 @@
 
         function formatLabelWithHighlight(label) {
             const safe = escapeHtml(label);
-            // Highlight numeric ranges like (10—15)%, +(30—40)%, (1—2), percentages, and standalone numbers
-            return safe.replace(/(\+?\(\d+[—–-]\d+\)%?|\+?\d+%|\b\d+\b)/g, '<span class="range-highlight">$1</span>');
+            // Highlight numeric ranges like (10—15)%, (20—-10)%, +(30—40)%, (1—2), percentages, and standalone numbers
+            return safe.replace(/(\+?\(-?\d+[—–-]-?\d+\)%?|\+?-?\d+%|\b\d+\b)/g, '<span class="range-highlight">$1</span>');
         }
 
         let toastTimer = null;
@@ -423,9 +509,13 @@
             }, 2200);
         }
 
-        function applyTheme(tablet) {
+        function applyTheme(tablet, isThemed = true) {
             document.documentElement.style.setProperty('--accent', tablet.accent);
             document.documentElement.style.setProperty('--accent-rgb', tablet.accentRgb);
+            const header = document.getElementById('siteHeader');
+            if (header) {
+                header.classList.toggle('has-theme', Boolean(isThemed));
+            }
         }
 
         function getEffectiveLeague() {
@@ -573,6 +663,7 @@
             document.getElementById('headerSubtitle').textContent = t.subtitle;
             document.getElementById('utilityLabel').textContent = t.utilityLabel;
             document.getElementById('contentLabel').textContent = t.contentLabel;
+            document.getElementById('uniqueLabel').textContent = t.uniqueLabel;
             document.getElementById('searchInput').placeholder = t.searchPlaceholder;
             document.getElementById('clearBtn').textContent = t.clearBtn;
             document.getElementById('selectedCountLabel').textContent = t.selectedWord;
@@ -588,14 +679,21 @@
                 enBadge.className = 'text-zinc-500';
                 thBadge.className = 'text-white';
             }
-            updateSelectedUI();
+            const active = getActiveTablet();
+            if (active && active.isUnique) {
+                renderUniqueDetail(active);
+            } else if (active) {
+                updateSelectedUI();
+            }
         }
 
         function renderTabs() {
             const utilityGrid = document.getElementById('utilityTabsGrid');
             const contentGrid = document.getElementById('contentTabsGrid');
+            const uniqueGrid = document.getElementById('uniqueTabsGrid');
             utilityGrid.innerHTML = '';
             contentGrid.innerHTML = '';
+            uniqueGrid.innerHTML = '';
 
             TABLETS.forEach(tablet => {
                 const btn = document.createElement('button');
@@ -622,6 +720,50 @@
                 } else {
                     contentGrid.appendChild(btn);
                 }
+            });
+
+            // Single Unique category card placed right after Overseer in Utility Tablets
+            const uniqueTablets = getAllUniqueTablets();
+            if (uniqueTablets.length > 0) {
+                const uniqueCardBtn = document.createElement('button');
+                uniqueCardBtn.type = 'button';
+                uniqueCardBtn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${uniqueSectionOpen ? 'active' : 'text-zinc-300'}`;
+                uniqueCardBtn.style.setProperty('--btn-accent', UNIQUE_THEME.accent);
+                uniqueCardBtn.style.setProperty('--btn-rgb', UNIQUE_THEME.accentRgb);
+
+                uniqueCardBtn.innerHTML = `
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${UNIQUE_THEME.accent}; box-shadow:0 0 8px rgba(${UNIQUE_THEME.accentRgb},0.75);"></span>
+                        <span class="text-sm font-semibold truncate">Unique</span>
+                    </span>
+                `;
+
+                uniqueCardBtn.addEventListener('click', () => openUniqueSection());
+                utilityGrid.appendChild(uniqueCardBtn);
+
+                const countBadge = document.getElementById('uniqueCountBadge');
+                if (countBadge) countBadge.textContent = `${uniqueTablets.length}`;
+            }
+
+            uniqueTablets.forEach(unique => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${unique.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
+                btn.style.setProperty('--btn-accent', unique.accent);
+                btn.style.setProperty('--btn-rgb', unique.accentRgb);
+
+                btn.innerHTML = `
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${unique.accent}; box-shadow:0 0 8px rgba(${unique.accentRgb},0.7);"></span>
+                        <span class="min-w-0">
+                            <span class="block text-xs sm:text-sm font-semibold truncate">${escapeHtml(unique.name)}</span>
+                            <span class="block text-[10px] text-zinc-500 truncate">${escapeHtml(unique.baseShort)}</span>
+                        </span>
+                    </span>
+                `;
+
+                btn.addEventListener('click', () => switchTablet(unique.id));
+                uniqueGrid.appendChild(btn);
             });
         }
 
@@ -693,6 +835,7 @@
 
         function renderModLists() {
             const tablet = getActiveTablet();
+            if (!tablet || tablet.isUnique) return;
             const mods = decodedModsCache[tablet.id] || [];
             const tabState = selectionState[tablet.id] || {};
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -725,6 +868,7 @@
 
         function updateSelectedUI() {
             const tablet = getActiveTablet();
+            if (!tablet || tablet.isUnique) return;
             const mods = decodedModsCache[tablet.id] || [];
             const tabState = selectionState[tablet.id] || {};
             const selectedCount = Object.values(tabState).filter(v => v.selected).length;
@@ -734,20 +878,154 @@
             document.getElementById('activeTabletBadge').textContent = `${tablet.name} — ${selectedCount}/${mods.length} ${t.selectedWord}`;
         }
 
+        function renderUniqueDetail(unique) {
+            const t = I18N[currentLang];
+            const container = document.getElementById('uniqueDetailContainer');
+            const modsHtml = (unique.mods || []).map(mod => `
+                <div class="rounded-xl border border-amber-500/20 bg-zinc-900/80 px-4 py-3 text-sm text-zinc-100 leading-relaxed">
+                    ${formatLabelWithHighlight(mod)}
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="rounded-2xl border border-amber-500/35 bg-zinc-950/80 p-5 sm:p-6 shadow-xl" style="box-shadow: 0 0 28px rgba(217, 119, 6, 0.12);">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
+                        <div class="left-accent-bar">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-lg sm:text-xl font-bold text-amber-400">${escapeHtml(unique.name)}</h3>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border border-amber-500/35 bg-amber-500/10 text-amber-300">
+                                    ${escapeHtml(unique.tradeType)}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg text-xs font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300 self-start sm:self-center">
+                            ${escapeHtml(unique.uses)}
+                        </span>
+                    </div>
+
+                    <div class="mt-4 space-y-4">
+                        <div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">${escapeHtml(t.uniqueImplicitLabel)}</div>
+                            <div class="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-2.5 text-sm text-zinc-300">
+                                ${escapeHtml(unique.implicit)}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-500/80 mb-2">${escapeHtml(t.uniqueModsLabel)}</div>
+                            <div class="space-y-2">
+                                ${modsHtml}
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-zinc-400 pt-1">${escapeHtml(t.uniqueHint)}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('uniqueFooterName').textContent = `${unique.name} (${unique.tradeType})`;
+        }
+
+        function openUniqueSection() {
+            uniqueSectionOpen = true;
+            const current = getActiveTablet();
+            if (current && !current.isUnique) {
+                activeTabletId = null;
+            }
+            applyTheme(UNIQUE_THEME);
+            renderTabs();
+
+            const uniqueListSection = document.getElementById('uniqueListSection');
+            const toolbar = document.getElementById('toolbarSection');
+            const modifiersContainer = document.getElementById('modifiersContainer');
+            const uniqueContainer = document.getElementById('uniqueDetailContainer');
+            const mainFooter = document.getElementById('mainFooter');
+            const normalFooter = document.getElementById('normalFooterControls');
+            const uniqueFooter = document.getElementById('uniqueFooterStatus');
+
+            uniqueListSection.classList.remove('hidden');
+            toolbar.classList.add('hidden');
+            modifiersContainer.classList.add('hidden');
+
+            const active = getActiveTablet();
+            if (active && active.isUnique) {
+                uniqueContainer.classList.remove('hidden');
+                mainFooter.classList.remove('hidden');
+                normalFooter.classList.add('hidden');
+                uniqueFooter.classList.remove('hidden');
+                renderUniqueDetail(active);
+            } else {
+                uniqueContainer.classList.add('hidden');
+                mainFooter.classList.add('hidden');
+            }
+        }
+
         async function switchTablet(tabletId) {
             activeTabletId = tabletId;
             const tablet = getActiveTablet();
+            if (!tablet) return;
+
+            uniqueSectionOpen = Boolean(tablet.isUnique);
             applyTheme(tablet);
             renderTabs();
-            await ensureTabletLoaded(tablet);
-            renderModLists();
+
+            const uniqueListSection = document.getElementById('uniqueListSection');
+            const toolbar = document.getElementById('toolbarSection');
+            const modifiersContainer = document.getElementById('modifiersContainer');
+            const uniqueContainer = document.getElementById('uniqueDetailContainer');
+            const mainFooter = document.getElementById('mainFooter');
+            const normalFooter = document.getElementById('normalFooterControls');
+            const uniqueFooter = document.getElementById('uniqueFooterStatus');
+
+            mainFooter.classList.remove('hidden');
+
+            if (tablet.isUnique) {
+                uniqueListSection.classList.remove('hidden');
+                toolbar.classList.add('hidden');
+                modifiersContainer.classList.add('hidden');
+                uniqueContainer.classList.remove('hidden');
+                normalFooter.classList.add('hidden');
+                uniqueFooter.classList.remove('hidden');
+                renderUniqueDetail(tablet);
+            } else {
+                uniqueListSection.classList.add('hidden');
+                toolbar.classList.remove('hidden');
+                modifiersContainer.classList.remove('hidden');
+                uniqueContainer.classList.add('hidden');
+                normalFooter.classList.remove('hidden');
+                uniqueFooter.classList.add('hidden');
+                await ensureTabletLoaded(tablet);
+                renderModLists();
+            }
         }
 
         /* =========================================================
            9. Build Trade URL (Strictly preserves baseUrl JSON)
            ========================================================= */
+        const USES_REMAINING_STAT_ID = 'pseudo.pseudo_number_of_uses_remaining';
+        const DEFAULT_NORMAL_USES_MIN = 10;
+
+        function buildUsesRemainingFilter(minUses) {
+            return {
+                id: USES_REMAINING_STAT_ID,
+                value: { min: minUses },
+                disabled: false
+            };
+        }
+
         async function buildGeneratedUrl() {
             const tablet = getActiveTablet();
+            if (!tablet) return null;
+            if (tablet.isUnique) {
+                const fullUses = parseInt(tablet.uses, 10) || 1;
+                const uniqueQuery = {
+                    status: { option: 'securable' },
+                    name: tablet.name,
+                    type: tablet.tradeType,
+                    stats: [{ type: 'and', filters: [buildUsesRemainingFilter(fullUses)] }]
+                };
+                return await encodeTradeQuery(uniqueQuery);
+            }
             const tabState = selectionState[tablet.id] || {};
             const selectedEntries = Object.entries(tabState).filter(([, v]) => v.selected);
 
@@ -801,19 +1079,27 @@
                     return filterObj;
                 });
 
+            const usesFilter = buildUsesRemainingFilter(DEFAULT_NORMAL_USES_MIN);
+
             if (filters.length > 0) {
-                const statGroup = { type: searchMode, filters };
                 if (searchMode === 'count') {
+                    const statGroup = { type: 'count', filters };
                     const rawMin = Number(document.getElementById('countMinInput').value);
                     if (!isNaN(rawMin) && rawMin >= 1) {
                         statGroup.value = { min: Math.floor(rawMin) };
                     }
+                    // Keep Uses Remaining >= 10 mandatory in a separate AND group so it never affects COUNT
+                    cloned.stats = [
+                        { type: 'and', filters: [usesFilter] },
+                        statGroup
+                    ];
+                } else {
+                    // Write directly to root-level stats with Uses Remaining >= 10 always included
+                    cloned.stats = [{ type: 'and', filters: [usesFilter, ...filters] }];
                 }
-                // Write directly to root-level stats
-                cloned.stats = [statGroup];
             } else {
-                // Keep valid empty stats group so PoE 2 Trade still loads the tablet type cleanly
-                cloned.stats = [{ type: 'and', filters: [] }];
+                // Always include Uses Remaining >= 10 even when no extra mods are selected
+                cloned.stats = [{ type: 'and', filters: [usesFilter] }];
             }
 
             return await encodeTradeQuery(cloned);
@@ -875,12 +1161,14 @@
             document.getElementById('langToggleBtn').addEventListener('click', () => {
                 currentLang = currentLang === 'th' ? 'en' : 'th';
                 applyLanguageUI();
+                renderTabs();
                 renderModLists();
             });
 
             document.getElementById('searchInput').addEventListener('input', renderModLists);
 
             document.getElementById('clearBtn').addEventListener('click', () => {
+                if (!activeTabletId) return;
                 selectionState[activeTabletId] = {};
                 renderTabs();
                 renderModLists();
@@ -907,6 +1195,7 @@
 
             document.getElementById('copyUrlBtn').addEventListener('click', async () => {
                 const url = await buildGeneratedUrl();
+                if (!url) return;
                 try {
                     await navigator.clipboard.writeText(url);
                 } catch (e) {
@@ -922,6 +1211,7 @@
 
             document.getElementById('openTradeBtn').addEventListener('click', async () => {
                 const url = await buildGeneratedUrl();
+                if (!url) return;
                 window.open(url, '_blank', 'noopener,noreferrer');
             });
         }
@@ -930,7 +1220,7 @@
             setupLeagueControls();
             setupEvents();
             applyLanguageUI();
-            await switchTablet('irradiated');
+            await switchTablet('breach');
         });
     </script>
 </body>
