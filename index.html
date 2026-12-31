@@ -377,7 +377,7 @@
            4. Application State
            ========================================================= */
         const FALLBACK_LEAGUE = typeof DEFAULT_LEAGUE !== 'undefined' ? DEFAULT_LEAGUE : 'Conquerors of Wraeclast';
-        let currentLang = localStorage.getItem('poe2_tablet_lang') || 'en';
+        let currentLang = 'en';
         let activeTabletId = 'irradiated';
         let searchMode = 'and';
         let currentLeague = localStorage.getItem('poe2_tablet_league') || FALLBACK_LEAGUE;
@@ -874,7 +874,6 @@
         function setupEvents() {
             document.getElementById('langToggleBtn').addEventListener('click', () => {
                 currentLang = currentLang === 'th' ? 'en' : 'th';
-                localStorage.setItem('poe2_tablet_lang', currentLang);
                 applyLanguageUI();
                 renderModLists();
             });
