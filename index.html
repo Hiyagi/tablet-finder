@@ -1,117 +1,135 @@
 <!DOCTYPE html>
-<html lang="th" class="dark">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoE 2 Tablet Finder — Conquerors of Wraeclast</title>
-    <!-- Tailwind CSS -->
+    <title>PoE 2 Tablet Trade Finder v1.0</title>
+    <meta name="description" content="Select Path of Exile 2 Endgame Tablet modifiers to generate instant PoE 2 Trade search URLs for all 8 Tablets.">
+    <meta property="og:title" content="PoE 2 Tablet Trade Finder v1.0">
+    <meta property="og:description" content="Generate Path of Exile 2 Trade search URLs for Irradiated, Overseer, Breach, Expedition, Delirium, Ritual, Abyss, and Temple Tablets.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cline x1='22' y1='24' x2='42' y2='24' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='34' x2='42' y2='34' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='44' x2='34' y2='44' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Noto Sans Thai -->
+    <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
-
     <style>
-        /* CSS Variables for Dynamic Content Theme */
         :root {
-            --accent: #84cc16;
-            --accent-rgb: 132, 204, 22;
-            --bg-main: #0c0d10;
-            --bg-card: #13151a;
-            --bg-elevated: #1a1d24;
-            --border-subtle: #232730;
+            --accent: #fbbf24;
+            --accent-rgb: 251, 191, 36;
         }
 
         body {
-            background-color: var(--bg-main);
-            color: #e2e8f0;
-            font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-image: radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 45%);
             min-height: 100vh;
-            padding-bottom: 112px;
+            transition: background-image 0.3s ease;
         }
 
-        /* Subtle Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        /* Custom scrollbar for mod columns */
+        .mod-scroll::-webkit-scrollbar {
+            width: 6px;
         }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-main);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #252933;
+        .mod-scroll::-webkit-scrollbar-track {
+            background: rgba(24, 24, 27, 0.6);
             border-radius: 9999px;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #363c4a;
+        .mod-scroll::-webkit-scrollbar-thumb {
+            background: rgba(113, 113, 122, 0.45);
+            border-radius: 9999px;
+        }
+        .mod-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--accent-rgb), 0.7);
         }
 
-        /* Dynamic Accent Utilities */
-        .accent-border { border-color: var(--accent) !important; }
-        .accent-bg { background-color: var(--accent) !important; }
-        .accent-text { color: var(--accent) !important; }
-        .accent-soft-bg { background-color: rgba(var(--accent-rgb), 0.14) !important; }
-        .accent-glow {
-            box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 8px 24px -8px rgba(var(--accent-rgb), 0.4);
-        }
-
-        /* Ambient Top Radial Glow */
-        .ambient-glow {
-            position: fixed;
-            top: -190px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 880px;
-            height: 380px;
-            background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.14) 0%, rgba(var(--accent-rgb), 0) 70%);
-            pointer-events: none;
-            z-index: 0;
-            transition: background 0.35s ease;
-        }
-
-        /* Clickable Mod Card (No Checkboxes) */
+        /* Accent glow card styles */
         .mod-card {
-            border: 2px solid #222630;
-            background-color: #0e1014;
-            transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.08s ease;
+            background: rgba(24, 24, 27, 0.78);
+            border: 1px solid rgba(63, 63, 70, 0.65);
+            transition: all 0.16s ease;
         }
         .mod-card:hover {
-            border-color: #363d4c;
-            background-color: #14171d;
+            border-color: rgba(var(--accent-rgb), 0.55);
+            background: rgba(30, 30, 35, 0.92);
         }
-        .mod-card.is-selected {
+        .mod-card.active {
             border-color: var(--accent);
-            background-color: rgba(var(--accent-rgb), 0.1);
-            box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 4px 18px -6px rgba(var(--accent-rgb), 0.45);
+            background: rgba(var(--accent-rgb), 0.12);
+            box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.22), inset 0 0 0 1px rgba(var(--accent-rgb), 0.25);
         }
 
-        /* Range highlight inside mod text */
-        .mod-range {
+        /* Tablet tab button active glow */
+        .tab-btn {
+            border: 1px solid rgba(63, 63, 70, 0.65);
+            background: rgba(24, 24, 27, 0.8);
+            transition: all 0.18s ease;
+        }
+        .tab-btn:hover {
+            border-color: rgba(var(--btn-rgb), 0.6);
+            background: rgba(var(--btn-rgb), 0.08);
+        }
+        .tab-btn.active {
+            border-color: var(--btn-accent);
+            background: rgba(var(--btn-rgb), 0.16);
+            box-shadow: 0 0 16px rgba(var(--btn-rgb), 0.25);
+            color: #ffffff;
+        }
+
+        /* Left Accent Bar section header */
+        .left-accent-bar {
+            border-left: 4px solid var(--accent);
+            padding-left: 0.75rem;
+        }
+
+        /* Accent range text highlight */
+        .range-highlight {
             color: var(--accent);
             font-weight: 600;
         }
 
-        /* Elevated Section Header with Left Accent Bar (Option 1) */
-        .section-header-bar {
-            background-color: #1a1d24;
-            border-left: 4px solid var(--accent);
-            box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.45);
+        /* Primary accent button */
+        .btn-accent {
+            background: var(--accent);
+            color: #09090b;
+            box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.3);
+            transition: all 0.18s ease;
+        }
+        .btn-accent:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.45);
         }
 
-        /* Hide number input arrows for cleaner look */
+        /* Ko-fi hover effect */
+        .kofi-btn {
+            border: 1px solid rgba(63, 63, 70, 0.85);
+            background: rgba(24, 24, 27, 0.9);
+            color: #e4e4e7;
+            transition: all 0.18s ease;
+        }
+        .kofi-btn:hover {
+            background: #ff5e5b;
+            border-color: #ff5e5b;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(255, 94, 91, 0.4);
+        }
+
+        /* Remove number input arrows */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
             -webkit-appearance: none;
@@ -120,189 +138,189 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
-
-        /* Toast Animation */
-        @keyframes slideUpFade {
-            from { opacity: 0; transform: translate(-50%, 14px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .toast-anim {
-            animation: slideUpFade 0.2s ease-out forwards;
-        }
     </style>
 </head>
-<body class="antialiased selection:bg-slate-700 selection:text-white">
-    <!-- Dynamic Ambient Glow -->
-    <div class="ambient-glow"></div>
+<body class="pb-32 md:pb-24 antialiased selection:bg-zinc-700 selection:text-white">
 
-    <!-- Main Container -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
-
-        <!-- Header -->
-        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-            <div>
-                <div class="flex items-center gap-2 mb-1">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full accent-bg transition-colors duration-300"></span>
-                    <span class="text-xs font-medium tracking-wider uppercase text-slate-400">Path of Exile 2 &bull; Conquerors of Wraeclast</span>
-                </div>
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
+            <!-- Left: Title & Subtitle -->
+            <div class="min-w-0">
+                <div class="flex items-center gap-2.5">
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white truncate leading-tight">
                         Tablet Trade Finder
                     </h1>
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full border border-[#2d3340] bg-[#1a1d24] text-slate-300 tracking-wide">
+                    <span class="px-2 py-0.5 text-xs font-semibold rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 shrink-0">
                         v1.0
                     </span>
                 </div>
-                <p id="headerSubtitle" class="text-sm text-slate-400 mt-1">
-                    Click any modifier card to select it, optionally set Min/Max values, and open the PoE 2 Trade search directly.
+                <p id="headerSubtitle" class="text-xs sm:text-sm text-zinc-400 truncate mt-1">
+                    Select Tablet mods to generate Path of Exile 2 Trade search URLs
                 </p>
             </div>
-            <div class="flex items-center gap-2">
-                <!-- Ko-fi Support Button -->
+
+            <!-- Right: Ko-fi + Language Toggle -->
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="https://ko-fi.com/tablettf" target="_blank" rel="noopener noreferrer"
-                    title="Support on Ko-fi"
-                    class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#232730] bg-[#13151a] hover:border-[#ff5e5b] hover:bg-[#ff5e5b]/15 hover:text-[#ff5e5b] text-slate-300 transition whitespace-nowrap flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-[#ff5e5b] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/>
+                   class="kofi-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold"
+                   title="Support on Ko-fi">
+                    <!-- Coffee Cup SVG -->
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" x2="6" y1="2" y2="4"/>
+                        <line x1="10" x2="10" y1="2" y2="4"/>
+                        <line x1="14" x2="14" y1="2" y2="4"/>
                     </svg>
                     <span class="hidden sm:inline">Ko-fi</span>
                 </a>
-                <!-- TH / EN Language Toggle -->
-                <div class="flex items-center gap-1 bg-[#13151a] border border-[#232730] rounded-xl p-1" role="group" aria-label="Language toggle">
-                    <button id="langEnBtn" type="button"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition accent-bg text-white">
-                        EN
-                    </button>
-                    <button id="langThBtn" type="button"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200">
-                        TH
-                    </button>
-                </div>
-                <button id="openBaseHeaderBtn" type="button"
-                    class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#232730] bg-[#13151a] hover:bg-[#1a1d24] text-slate-300 transition whitespace-nowrap">
-                    Open Base Tablet Search
+
+                <button id="langToggleBtn" type="button"
+                        class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition">
+                    <span id="langEnBadge" class="text-white">EN</span>
+                    <span class="text-zinc-600">/</span>
+                    <span id="langThBadge" class="text-zinc-500">TH</span>
                 </button>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <!-- Tablet Category Tabs -->
-        <section class="bg-[#13151a] border border-[#232730] rounded-2xl p-4 sm:p-5 mb-5">
-            <div class="space-y-4">
-                <!-- Secondary Content (2) -->
-                <div>
-                    <div id="extraSectionLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
-                        Utility Tablets (2)
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+        <!-- Category 1: Utility Tablets -->
+        <section>
+            <div class="flex items-center justify-between mb-2.5">
+                <h2 id="utilityLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    Utility Tablets
+                </h2>
+            </div>
+            <div id="utilityTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Category 2: Content Tablets -->
+        <section>
+            <div class="flex items-center justify-between mb-2.5">
+                <h2 id="contentLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    Content Tablets
+                </h2>
+            </div>
+            <div id="contentTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Search & Action Toolbar -->
+        <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+            <div class="relative flex-1 max-w-xl">
+                <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="searchInput" type="text" placeholder="Search mods in this tab..."
+                       class="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2">
+                <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
+                    Irradiated — 0/24 selected
+                </span>
+                <button id="clearBtn" type="button"
+                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition">
+                    Clear Selection
+                </button>
+            </div>
+        </section>
+
+        <!-- 2-Column Modifiers Layout -->
+        <section id="modifiersContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <!-- Left Column: Base Prefix -->
+            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="left-accent-bar">
+                        <h3 class="text-base font-semibold text-white">Base Prefix</h3>
                     </div>
-                    <div id="extraTabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2"></div>
+                    <span id="prefixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                        0 mods
+                    </span>
                 </div>
-                <!-- Core Content (6) -->
-                <div>
-                    <div id="coreSectionLabel" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2.5 px-1">
-                        Content Tablets (6)
+                <div id="prefixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Right Column: Base Suffix -->
+            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="left-accent-bar">
+                        <h3 class="text-base font-semibold text-white">Base Suffix</h3>
                     </div>
-                    <div id="coreTabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2"></div>
+                    <span id="suffixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                        0 mods
+                    </span>
+                </div>
+                <div id="suffixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
+                    <!-- Rendered by JS -->
                 </div>
             </div>
         </section>
 
-        <!-- Mod Filters Card -->
-        <main class="bg-[#13151a] border border-[#232730] rounded-2xl overflow-hidden">
-            <!-- Toolbar -->
-            <div class="p-4 sm:p-5 border-b border-[#232730] flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex items-center flex-wrap gap-2.5">
-                    <h2 id="activeTabletTitle" class="text-lg font-bold text-slate-100">Irradiated Tablet</h2>
-                    <span id="modCountBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full accent-soft-bg accent-text">
-                        0 mods
-                    </span>
-                    <span id="selectedBadgeTop" class="hidden text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-[#343a47]">
-                        0 selected
-                    </span>
+    </main>
+
+    <!-- Fixed Bottom Footer -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 border-t border-zinc-800 bg-zinc-950/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <!-- Left: Selected count & AND/COUNT Toggle -->
+            <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
+                <div class="text-xs sm:text-sm font-medium text-zinc-300">
+                    <span id="selectedCountNum" class="font-bold text-white">0</span>
+                    <span id="selectedCountLabel">selected</span>
                 </div>
 
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <!-- Keyword Search -->
-                    <div class="relative">
-                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
-                        </svg>
-                        <input id="modSearchInput" type="text" placeholder="Search modifiers..."
-                            class="w-full sm:w-64 bg-[#0c0d10] border border-[#232730] focus:border-[var(--accent)] focus:outline-none rounded-xl pl-9 pr-3 py-2 text-sm text-slate-200 placeholder:text-slate-600 transition">
-                    </div>
-
-                    <button id="clearSelectionBtn" type="button"
-                        class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-[#232730] bg-[#0c0d10] hover:bg-[#1a1d24] text-slate-300 transition whitespace-nowrap">
-                        Clear All Selected
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mod List Container -->
-            <div id="modListContainer" class="p-3 sm:p-4 max-h-[62vh] overflow-y-auto space-y-2">
-                <div class="py-12 text-center text-sm text-slate-500">Decoding tablet modifiers...</div>
-            </div>
-        </main>
-    </div>
-
-    <!-- Sticky Bottom Action Bar -->
-    <footer class="fixed bottom-0 left-0 right-0 z-30 bg-[#0c0d10]/95 backdrop-blur-md border-t border-[#232730]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
-            <!-- Left: Selected Count + Search Mode Toggle -->
-            <div class="flex items-center flex-wrap justify-between md:justify-start gap-3 w-full md:w-auto">
-                <div class="text-sm text-slate-300">
-                    <span id="selectedLabel">Selected:</span> <span id="selectedCount" class="font-bold text-base accent-text">0</span>
-                </div>
-
-                <!-- Search Mode Toggle (AND / COUNT) -->
-                <div class="flex items-center gap-1.5 bg-[#13151a] border border-[#232730] rounded-xl p-1">
+                <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5">
                     <button id="modeAndBtn" type="button"
-                        class="px-2.5 py-1 rounded-lg text-xs font-semibold transition accent-bg text-white">
+                            class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white">
                         AND
                     </button>
                     <button id="modeCountBtn" type="button"
-                        class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200">
+                            class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white">
                         COUNT
                     </button>
                 </div>
 
-                <!-- Count Min Input -->
-                <div id="countMinWrapper" class="hidden items-center gap-1.5 bg-[#13151a] border border-[#232730] rounded-xl px-2.5 py-1.5">
-                    <span class="text-[11px] font-medium text-slate-400">Min:</span>
+                <div id="countMinWrapper" class="hidden inline-flex items-center gap-1.5">
+                    <label for="countMinInput" class="text-xs text-zinc-400">Min</label>
                     <input id="countMinInput" type="number" min="1" value="1"
-                        class="w-12 bg-transparent text-xs text-slate-100 text-center focus:outline-none">
+                           class="w-14 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white text-center focus:outline-none focus:border-zinc-500">
                 </div>
             </div>
 
             <!-- Right: League Selector + Copy URL + Open PoE 2 Trade -->
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full md:w-auto">
-                <!-- League Selector -->
-                <div class="flex items-center gap-1.5 bg-[#13151a] border border-[#232730] rounded-xl px-2.5 py-1.5 w-full sm:w-auto">
-                    <span id="leagueLabel" class="text-[11px] font-medium text-slate-400 whitespace-nowrap">League:</span>
-                    <select id="leagueSelect"
-                        class="bg-transparent text-xs sm:text-sm font-medium text-slate-200 focus:outline-none cursor-pointer min-w-[170px]">
-                        <option value="Conquerors of Wraeclast" class="bg-[#13151a] text-slate-200">Conquerors of Wraeclast</option>
-                        <option value="HC Conquerors of Wraeclast" class="bg-[#13151a] text-slate-200">HC Conquerors of Wraeclast</option>
-                        <option value="Standard" class="bg-[#13151a] text-slate-200">Standard</option>
-                        <option value="Hardcore" class="bg-[#13151a] text-slate-200">Hardcore</option>
-                        <option value="Early Access" class="bg-[#13151a] text-slate-200">Early Access</option>
-                        <option value="HC Early Access" class="bg-[#13151a] text-slate-200">HC Early Access</option>
-                        <option value="__custom__" class="bg-[#13151a] text-slate-200">Custom League...</option>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+                <!-- League Dropdown -->
+                <div class="flex items-center gap-1.5">
+                    <select id="leagueSelect" aria-label="League"
+                            class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-medium text-zinc-200 focus:outline-none focus:border-zinc-500">
+                        <!-- Populated from LEAGUES in data.js -->
                     </select>
-                    <input id="customLeagueInput" type="text" placeholder="Enter league name..."
-                        class="hidden w-36 bg-[#0c0d10] border border-[#232730] focus:border-[var(--accent)] focus:outline-none rounded-md px-2 py-0.5 text-xs text-slate-100 placeholder:text-slate-600">
+                    <input id="customLeagueInput" type="text" placeholder="League name..."
+                           class="hidden w-32 sm:w-40 px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500">
                 </div>
 
-                <button id="copyLinkBtn" type="button"
-                    class="flex-1 md:flex-none px-4 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#232730] bg-[#13151a] hover:bg-[#1a1d24] text-slate-200 transition whitespace-nowrap flex items-center justify-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                    <span id="copyLinkLabel">Copy URL</span>
+                <button id="copyUrlBtn" type="button"
+                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition">
+                    Copy URL
                 </button>
+
                 <button id="openTradeBtn" type="button"
-                    class="flex-[1.5] md:flex-none px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl text-white accent-bg hover:opacity-95 transition whitespace-nowrap flex items-center justify-center gap-2 shadow-lg">
+                        class="btn-accent px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
                     <span id="openTradeLabel">Open PoE 2 Trade</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                        <polyline points="15 3 21 3 21 9"/>
+                        <line x1="10" x2="21" y1="14" y2="3"/>
                     </svg>
                 </button>
             </div>
@@ -310,215 +328,74 @@
     </footer>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1a1d24] border border-[#323846] text-slate-100 text-sm shadow-2xl whitespace-nowrap"></div>
+    <div id="toast" class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+        <div class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-white shadow-xl">
+            <span id="toastMessage">Copied!</span>
+        </div>
+    </div>
+
+    <!-- Game Data (Leagues, Shared Mods & 8 Tablets) -->
+    <script src="./data.js"></script>
 
     <script>
-        // ============================================================
-        // 1. CONFIGURATION: Base URLs, Mod URLs & Exact Mod Names
-        // ============================================================
-        const TRADE_BASE_HOST = 'https://pathofexile2.com/trade/search/poe2/';
-        const DEFAULT_LEAGUE = 'Conquerors of Wraeclast';
 
-        function getTradePrefix(leagueName) {
-            const name = (leagueName || DEFAULT_LEAGUE).trim() || DEFAULT_LEAGUE;
-            return `${TRADE_BASE_HOST}${encodeURIComponent(name)}/`;
-        }
-
-        function rewriteUrlLeague(url, leagueName) {
-            const parts = String(url || '').trim().split('/');
-            const hash = parts[parts.length - 1];
-            return getTradePrefix(leagueName) + hash;
-        }
-
-        // Tablet Data & Finalized Trade URLs (All 8 Tablets)
-        const TABLETS = [
-            {
-                id: 'irradiated',
-                name: 'Irradiated',
-                category: 'extra',
-                accent: '#84cc16',
-                accentRgb: '132, 204, 22',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWSSWrDAAxF76J1KJoHX6WEkiYuGEISYgdagu9e3G6rRdd6Av3_9IR5OSyPGYYnXG_LdL3AAPN4fNwP7-cR1t3PfIbh9QnL122EAQ6XE-zgYzov4_13MJ1ggPHzdp6O0_KyLbwxuhkiU8G6-5sQdETO6Amk8GRj6gjJkEB1xZaIEjLD5I5QUnaTlJYgDkdzQusICxXl0D4rpatqtGeWJWZJtoAlcRH2VZgheXL2daaUqZU5rPuN-ZfPiGDW7F14VpKLtCpIfdOV3ragHGViuV3YpGRFSrG-KEq2UtFsZUmSOUX1j0diHFwV0nbpwYRWbRTLNGLN3rgEYZoHbTb26zcjjMN5iQMAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWSSWrDAAxF76J1KJoHX6WEkiYuGEISYgdagu9e3G6rRdd6Av3_9IR5OSyPGYYnXG_LdL3AAPN4fNwP7-cR1t3PfIbh9QnL122EAQ6XE-zgYzov4_13MJ1ggPHzdp6O0_KyLbwxuhkiU8G6-5sQdETO6Amk8GRj6gjJkEB1xZaIEjLD5I5QUnaTlJYgDkdzQusICxXl0D4rpatqtGeWJWZJtoAlcRH2VZgheXL2daaUqZU5rPuN-ZfPiGDW7F14VpKLtCpIfdOV3ragHGViuV3YpGRFSrG-KEq2UtFsZUmSOUX1j0diHFwV0nbpwYRWbRTLNGLN3rgEYZoHbTb26zcjjMN5iQMAAA',
-                modDefs: [
-                    { group: 'Prefix', label: 'Monsters have (10—15)% increased Effectiveness' },
-                    { group: 'Prefix', label: '(8—12)% increased Rarity of Items found in Map' },
-                    { group: 'Prefix', label: '(5—7)% increased Pack Size in Map' },
-                    { group: 'Prefix', label: 'Map has (30—40)% increased Magic Monsters' },
-                    { group: 'Prefix', label: 'Map has (25—35)% increased number of Rare Monsters' },
-                    { group: 'Prefix', label: 'Map has (15—20)% increased Monster Rarity' },
-                    { group: 'Prefix', label: '(25—35)% increased Gold found in Map' },
-                    { group: 'Prefix', label: '(12—18)% increased Experience gain in Map' },
-                    { group: 'Prefix', label: 'Map contains (2—3) additional Rare Chests' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Essences' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Azmeri Spirits' },
-                    { group: 'Prefix', label: 'Map is inhabited by 1 additional Rogue Exiles' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Summoning Circles' },
-                    { group: 'Suffix', label: '(30—40)% increased Quantity of Waystones found in Map' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Shrines' },
-                    { group: 'Suffix', label: 'Map contains 1 additional Shrines' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Strongboxes' },
-                    { group: 'Suffix', label: 'Map contains 1 additional Strongboxes' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Essences' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Azmeri Spirits' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Rogue Exiles' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain a Summoning Circle' },
-                    { group: 'Suffix', label: 'Map has 1 additional random Modifiers' },
-                    { group: 'Suffix', label: 'Unique Monsters have 1 additional Rare Modifiers' }
-                ]
+        /* =========================================================
+           3. Localization (EN / TH)
+           ========================================================= */
+        const I18N = {
+            en: {
+                subtitle: 'Select Tablet mods to generate Path of Exile 2 Trade search URLs',
+                utilityLabel: 'Utility Tablets',
+                contentLabel: 'Content Tablets',
+                searchPlaceholder: 'Search mods in this tab...',
+                clearBtn: 'Clear Selection',
+                selectedWord: 'selected',
+                modsWord: 'mods',
+                noModsMatch: 'No mods match your search.',
+                copyUrl: 'Copy URL',
+                openTrade: 'Open PoE 2 Trade',
+                copiedToast: 'Trade URL copied to clipboard!',
+                clearedToast: 'Selection cleared!'
             },
-            {
-                id: 'overseer',
-                name: 'Overseer',
-                category: 'extra',
-                accent: '#f59e0b',
-                accentRgb: '245, 158, 11',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2U2UrDUBBA_2Wei8y-5FekSLURAkWLSUEp-XeJvjpuz_cE7pwzN1eYl8NymWG4wvN5mZ6fYIB5fLi8HO5PI6y7j_MZhtsrLG_nEQY4PB1hB4_TaRlfPg-mIwwwvp5P08O03Gwf3DG6GSJTwbr7mhB0RM7oCaTwZGPqCMmQQHXFlogSMsPkjlBSdpOUliAOR3NC6wgLFeXQflZKV9Vor1mWmCXZApbERdirMEPy5Ox1ppSplTms-435U8-IYNbsW3hWkou0KUh9y5XeWlCOMrHcbthMyYqUYr0oSrZS0WxjSZI5RfWLR2IcXBXSuvRgQqt2FMs0Ys2-uARhmgf9o8YvNPwom8nZU9O_Wakfdo7UIsuFW5OSjmTI3tZQNkMv7p-fEBUFowus-x0cp3n7NR1heDyc5nHdr---DICrxAQAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2U2UrDUBBA_2Wei8y-5FekSLURAkWLSUEp-XeJvjpuz_cE7pwzN1eYl8NymWG4wvN5mZ6fYIB5fLi8HO5PI6y7j_MZhtsrLG_nEQY4PB1hB4_TaRlfPg-mIwwwvp5P08O03Gwf3DG6GSJTwbr7mhB0RM7oCaTwZGPqCMmQQHXFlogSMsPkjlBSdpOUliAOR3NC6wgLFeXQflZKV9Vor1mWmCXZApbERdirMEPy5Ox1ppSplTms-435U8-IYNbsW3hWkou0KUh9y5XeWlCOMrHcbthMyYqUYr0oSrZS0WxjSZI5RfWLR2IcXBXSuvRgQqt2FMs0Ys2-uARhmgf9o8YvNPwom8nZU9O_Wakfdo7UIsuFW5OSjmTI3tZQNkMv7p-fEBUFowus-x0cp3n7NR1heDyc5nHdr---DICrxAQAAA',
-                modDefs: [
-                    { group: 'Prefix', label: 'Monsters have (10—15)% increased Effectiveness' },
-                    { group: 'Prefix', label: '(8—12)% increased Rarity of Items found in Map' },
-                    { group: 'Prefix', label: '(5—7)% increased Pack Size in Map' },
-                    { group: 'Prefix', label: 'Map has (30—40)% increased Magic Monsters' },
-                    { group: 'Prefix', label: 'Map has (25—35)% increased number of Rare Monsters' },
-                    { group: 'Prefix', label: 'Map has (15—20)% increased Monster Rarity' },
-                    { group: 'Prefix', label: '(25—35)% increased Gold found in Map' },
-                    { group: 'Prefix', label: '(12—18)% increased Experience gain in Map' },
-                    { group: 'Prefix', label: 'Map contains (2—3) additional Rare Chests' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Essences' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Azmeri Spirits' },
-                    { group: 'Prefix', label: 'Map is inhabited by 1 additional Rogue Exiles' },
-                    { group: 'Prefix', label: 'Map contains 1 additional Summoning Circles' },
-                    { group: 'Suffix', label: '(30—40)% increased Quantity of Waystones found in Map' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Shrines' },
-                    { group: 'Suffix', label: 'Map contains 1 additional Shrines' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Strongboxes' },
-                    { group: 'Suffix', label: 'Map contains 1 additional Strongboxes' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Essences' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Azmeri Spirits' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain Rogue Exiles' },
-                    { group: 'Suffix', label: 'Map has (70—100)% increased chance to contain a Summoning Circle' },
-                    { group: 'Suffix', label: 'Map has 1 additional random Modifiers' },
-                    { group: 'Suffix', label: 'Unique Monsters have 1 additional Rare Modifiers' },
-                    { group: 'Suffix', label: 'Map contains (1—2) additional Strongboxes' },
-                    { group: 'Suffix', label: 'Map contains (1—2) additional Shrines' },
-                    { group: 'Suffix', label: 'Map contains (1—2) additional Essences' },
-                    { group: 'Suffix', label: 'Map contains (1—2) additional Azmeri Spirits' },
-                    { group: 'Suffix', label: '(18—30)% increased Quantity of Waystones dropped by Map Bosses' },
-                    { group: 'Suffix', label: 'Map Bosses grant (40—80)% increased Experience' },
-                    { group: 'Suffix', label: '(35—60)% increased Rarity of Items dropped by Map Bosses' },
-                    { group: 'Suffix', label: '(13—20)% increased Quantity of Items dropped by Map Bosses' }
-                ]
-            },
-            {
-                id: 'breach',
-                name: 'Breach',
-                category: 'core',
-                accent: '#e879f9',
-                accentRgb: '232, 121, 249',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWSzWobYQxF3-Vbm6B_Xc2rBFOcZAoDJjHxBBLMvHuZtIsuqoSudQTSPfc2rutpfbuO6TZeLuvy8jymcZ0f315PD-d5bIfP-XVM97exflzmMY3T89M4jJ_LeZ1ffw-WpzGN-f1yXh6X9W5f-CEU7kTCNbbDvwmlIBJkTxBnQFy4IxSpSRZGLZGl7E6QjjA2CVdoS7BkkAeTd4SnqUla_ysjzCzbM8tBKEULOFiKqY_CnTgg6OOElpuXx9iOO_NfPjNTxNC7CBQ4VFsVbLHrQrQpmGS5OvYLmy_FiKHeB8UQL1NDK0vBHpzVF4_VJaUqtc0yUpi82lcccBZDb1yTCR7Jf2x8LwACl75DlgLaHfQFQEmKSdt0MVXTUOoFZEixkrbxCso1YV_EK0wZBMbYjoe_a7gdt1-74QwRkQQAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWSzWobYQxF3-Vbm6B_Xc2rBFOcZAoDJjHxBBLMvHuZtIsuqoSudQTSPfc2rutpfbuO6TZeLuvy8jymcZ0f315PD-d5bIfP-XVM97exflzmMY3T89M4jJ_LeZ1ffw-WpzGN-f1yXh6X9W5f-CEU7kTCNbbDvwmlIBJkTxBnQFy4IxSpSRZGLZGl7E6QjjA2CVdoS7BkkAeTd4SnqUla_ysjzCzbM8tBKEULOFiKqY_CnTgg6OOElpuXx9iOO_NfPjNTxNC7CBQ4VFsVbLHrQrQpmGS5OvYLmy_FiKHeB8UQL1NDK0vBHpzVF4_VJaUqtc0yUpi82lcccBZDb1yTCR7Jf2x8LwACl75DlgLaHfQFQEmKSdt0MVXTUOoFZEixkrbxCso1YV_EK0wZBMbYjoe_a7gdt1-74QwRkQQAAA',
-                modDefs: []
-            },
-            {
-                id: 'expedition',
-                name: 'Expedition',
-                category: 'core',
-                accent: '#38bdf8',
-                accentRgb: '56, 189, 248',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWTzWobQRCE32XOwnT1f--rGBFkewMLwhbWChzEvrtZO4cc0oSc-xumuqr6Pq7rab1dx3Qfb5d1eXsd07jOz7f309N5Htvha34d0-N9rL8u85jG6fVlHMbP5bzO79-D5WVMY_64nJfnZX3YH_xgcjMiRo3t8HdCyIk4oycI4cnG6AjJkCB1pZaIEphRckcolN0kpSXA4WQOso6wUFEO7XdFuqpGK7MsKUuyBSzBBeqtMCN4cvZ2ppSplfnYjjvzX3lGBLNmn4VnJVykjQLqe1zprQvKUSaWu8JmS1ZCivVGIdlKRbMNSxLmiOqLBzEOrgppvfRgkFW7imUaWLNPXAKU5oHfafwjACEpiID7mlLKfhDc_glXKjextqhiTIpkb72RcilV87YIAJU6eW8OFxmVs7T-Aile6do2AYlk8WplcBoDzNoXwU2ilK0lIqpcrVchGeAqVRnb8fDnRW3H7RPy3ZdkXAUAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWTzWobQRCE32XOwnT1f--rGBFkewMLwhbWChzEvrtZO4cc0oSc-xumuqr6Pq7rab1dx3Qfb5d1eXsd07jOz7f309N5Htvha34d0-N9rL8u85jG6fVlHMbP5bzO79-D5WVMY_64nJfnZX3YH_xgcjMiRo3t8HdCyIk4oycI4cnG6AjJkCB1pZaIEphRckcolN0kpSXA4WQOso6wUFEO7XdFuqpGK7MsKUuyBSzBBeqtMCN4cvZ2ppSplfnYjjvzX3lGBLNmn4VnJVykjQLqe1zprQvKUSaWu8JmS1ZCivVGIdlKRbMNSxLmiOqLBzEOrgppvfRgkFW7imUaWLNPXAKU5oHfafwjACEpiID7mlLKfhDc_glXKjextqhiTIpkb72RcilV87YIAJU6eW8OFxmVs7T-Aile6do2AYlk8WplcBoDzNoXwU2ilK0lIqpcrVchGeAqVRnb8fDnRW3H7RPy3ZdkXAUAAA',
-                modDefs: []
-            },
-            {
-                id: 'delirium',
-                name: 'Delirium',
-                category: 'core',
-                accent: '#a78bfa',
-                accentRgb: '167, 139, 250',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWTy0oDQRBF_6XWQer9mF8RkWgmMBBicEZQwvy7jK4US3Hdp5uqe25fYV72y8sMwxWeLsv0dIYB5vHx5Xn_cBph3X2czzDcXmF5u4wwwP58gB0cp9MyPn8eTAcYYHy9nKbHabnZLtwzuhkiU8G6-5kQdETO6Amk8GRj6gjJkEB1xZaIEjLD5I5QUnaTlJYgDkdzQusICxXl0H5XSlfVaMcsS8ySbAFL4iLsozBD8uTs40wpUytzWO92cJjmTfEBhuP-NI_bpb-cRgSzZu_Ds5JcpNVB6puy9DYJ5SgTy23KZlNWpBTrw6JkKxXNVpgkmVNUXz4S4-CqkDZPDya0alexTCPW7K1LEKZ50IeRL__r_3okxc2I-oGE2cWooq26iGGpErVVpvByIq_-DXWLoqC2JmaEily__BeWSGZu9Ug5lyNiW4JCLBGj-J7tere-A6kFKzH2BAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACpWTy0oDQRBF_6XWQer9mF8RkWgmMBBicEZQwvy7jK4US3Hdp5uqe25fYV72y8sMwxWeLsv0dIYB5vHx5Xn_cBph3X2czzDcXmF5u4wwwP58gB0cp9MyPn8eTAcYYHy9nKbHabnZLtwzuhkiU8G6-5kQdETO6Amk8GRj6gjJkEB1xZaIEjLD5I5QUnaTlJYgDkdzQusICxXl0H5XSlfVaMcsS8ySbAFL4iLsozBD8uTs40wpUytzWO92cJjmTfEBhuP-NI_bpb-cRgSzZu_Ds5JcpNVB6puy9DYJ5SgTy23KZlNWpBTrw6JkKxXNVpgkmVNUXz4S4-CqkDZPDya0alexTCPW7K1LEKZ50IeRL__r_3okxc2I-oGE2cWooq26iGGpErVVpvByIq_-DXWLoqC2JmaEily__BeWSGZu9Ug5lyNiW4JCLBGj-J7tere-A6kFKzH2BAAA',
-                modDefs: []
-            },
-            {
-                id: 'ritual',
-                name: 'Ritual',
-                category: 'core',
-                accent: '#ef4444',
-                accentRgb: '239, 68, 68',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2T20oDUQxF_-U8F8k9O_MrIlJ1hIGixU5BKf13GX01gj5nnUOydnIZp3W_nk9juozX47q8voxpnObH89v-4TCP6-6rfhrT7WWsH8d5TGP_8jR243k5rPPbd2F5GtOY34-H5XFZb7YH90LhTiRc47r7mVAKIkH2BHEGxIU7QpGaZGHUElnK7gTpCGOTcIW2BEsGeTB5R3iamqT1szLCzLJtsxyEUrSAg6WYehXuxAFBrxNabl4e43q3MX_KMzNFDH0WgQKHahsFW2xxIVoLJlmujq3DZkoxYqj3ohjiZWpow1KwB2f1i8fqklKV2rqMFCavdhQHnMXQJ67JBI_kf6TBXikRvUkRCLmktSZZzaFe1ZrcvkBE65GFUrOsvZvSlGJF3wMph1n8dhdZDOP-tEy44MqgzePd9RMOR4tH0QQAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2T20oDUQxF_-U8F8k9O_MrIlJ1hIGixU5BKf13GX01gj5nnUOydnIZp3W_nk9juozX47q8voxpnObH89v-4TCP6-6rfhrT7WWsH8d5TGP_8jR243k5rPPbd2F5GtOY34-H5XFZb7YH90LhTiRc47r7mVAKIkH2BHEGxIU7QpGaZGHUElnK7gTpCGOTcIW2BEsGeTB5R3iamqT1szLCzLJtsxyEUrSAg6WYehXuxAFBrxNabl4e43q3MX_KMzNFDH0WgQKHahsFW2xxIVoLJlmujq3DZkoxYqj3ohjiZWpow1KwB2f1i8fqklKV2rqMFCavdhQHnMXQJ67JBI_kf6TBXikRvUkRCLmktSZZzaFe1ZrcvkBE65GFUrOsvZvSlGJF3wMph1n8dhdZDOP-tEy44MqgzePd9RMOR4tH0QQAAA',
-                modDefs: []
-            },
-            {
-                id: 'abyss',
-                name: 'Abyss',
-                category: 'core',
-                accent: '#10b981',
-                accentRgb: '16, 185, 129',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2Uy0rEQBBF_6XWQer9yK_IIONMhMCgg8mAMuTfJbq1Frru03Drnuq-w7Ie19sC4x3eruv89gojLNPp9n58vkywDd_nC4yPd1g_rxOMcHw9wwAv82Wd3n8O5jOMMH1cL_NpXh_2C0-MbobIVLANvxOCjsgZPYEUnmxMHSEZEqiu2BJRQmaY3BFKym6S0hLE4WhOaB1hoaIc2s9K6aoabcyyxCzJFrAkLsK-CjMkT86-zpQytTKH7bAzf_IZEcyavQvPSnKRVgWp77rS2xaUo0ws94TNlKxIKdYXRclWKpqtLEkyp6h-8UiMg6tC2i49mNCqHcUyjVizNy5BmOZB_7BRqi5I1OdTkUS1diPd1dE1-5UN5hQS7J-WFlJGadujsrkJJba2OAvFzKs1zpHFmqptUgpCRgxR2A4DnOdl_7rOML4cL8u0HbYvnQhN6OQEAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2Uy0rEQBBF_6XWQer9yK_IIONMhMCgg8mAMuTfJbq1Frru03Drnuq-w7Ie19sC4x3eruv89gojLNPp9n58vkywDd_nC4yPd1g_rxOMcHw9wwAv82Wd3n8O5jOMMH1cL_NpXh_2C0-MbobIVLANvxOCjsgZPYEUnmxMHSEZEqiu2BJRQmaY3BFKym6S0hLE4WhOaB1hoaIc2s9K6aoabcyyxCzJFrAkLsK-CjMkT86-zpQytTKH7bAzf_IZEcyavQvPSnKRVgWp77rS2xaUo0ws94TNlKxIKdYXRclWKpqtLEkyp6h-8UiMg6tC2i49mNCqHcUyjVizNy5BmOZB_7BRqi5I1OdTkUS1diPd1dE1-5UN5hQS7J-WFlJGadujsrkJJba2OAvFzKs1zpHFmqptUgpCRgxR2A4DnOdl_7rOML4cL8u0HbYvnQhN6OQEAAA',
-                modDefs: []
-            },
-            {
-                id: 'temple',
-                name: 'Temple',
-                category: 'core',
-                accent: '#fb923c',
-                accentRgb: '251, 146, 60',
-                baseUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2Uy0rEQBBF_6XWQer9yK_IIONMhMCgg8mAMuTfJbq1Frqu082te5q-w7Ie19sC4x3eruv89gojLNPp9n58vkywDd_zBcbHO6yf1wlGOL6eYYCX-bJO7z-D-QwjTB_Xy3ya14f9wBOjmyEyFWzD74SgI3JGTyCFJxtTR0iGBKortkSUkBkmd4SSspuktARxOJoTWkdYqCiH9rtSuqpGG7MsMUuyBSyJi7CvwgzJk7OvM6VMrcxhO-zMn3xGBLNm78KzklykVUHqu670tgXlKBPLPWGzJStSivVFUbKVimYrS5LMKap_eCTGwVUhbZceTGjVrmKZRqzZG5cgTPOgf9jIQlQsbXsisYqwyl6XsFdK75NKMUKzv0JKgovE2xhspCqlzLAdBjjPy_6rnGF8OV6WaTtsX1K3I5h_BAAA',
-                modsUrl: 'https://pathofexile2.com/trade/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACp2Uy0rEQBBF_6XWQer9yK_IIONMhMCgg8mAMuTfJbq1Frqu082te5q-w7Ie19sC4x3eruv89gojLNPp9n58vkywDd_zBcbHO6yf1wlGOL6eYYCX-bJO7z-D-QwjTB_Xy3ya14f9wBOjmyEyFWzD74SgI3JGTyCFJxtTR0iGBKortkSUkBkmd4SSspuktARxOJoTWkdYqCiH9rtSuqpGG7MsMUuyBSyJi7CvwgzJk7OvM6VMrcxhO-zMn3xGBLNm78KzklykVUHqu670tgXlKBPLPWGzJStSivVFUbKVimYrS5LMKap_eCTGwVUhbZceTGjVrmKZRqzZG5cgTPOgf9jIQlQsbXsisYqwyl6XsFdK75NKMUKzv0JKgovE2xhspCqlzLAdBjjPy_6rnGF8OV6WaTtsX1K3I5h_BAAA',
-                modDefs: []
+            th: {
+                subtitle: 'เลือกม็อดแท็บเล็ตเพื่อสร้างลิงก์ค้นหาใน Path of Exile 2 Trade',
+                utilityLabel: 'แท็บเล็ตทั่วไป (Utility)',
+                contentLabel: 'แท็บเล็ตคอนเทนต์ (Content)',
+                searchPlaceholder: 'ค้นหาม็อดในแท็บนี้...',
+                clearBtn: 'ล้างที่เลือก',
+                selectedWord: 'ที่เลือก',
+                modsWord: 'ม็อด',
+                noModsMatch: 'ไม่พบม็อดที่ตรงกับคำค้นหา',
+                copyUrl: 'คัดลอก URL',
+                openTrade: 'เปิด PoE 2 Trade',
+                copiedToast: 'คัดลอกลิงก์ Trade เรียบร้อยแล้ว!',
+                clearedToast: 'ล้างรายการที่เลือกแล้ว!'
             }
-        ];
+        };
 
+        /* =========================================================
+           4. Application State
+           ========================================================= */
+        const FALLBACK_LEAGUE = typeof DEFAULT_LEAGUE !== 'undefined' ? DEFAULT_LEAGUE : 'Conquerors of Wraeclast';
+        let currentLang = localStorage.getItem('poe2_tablet_lang') || 'en';
+        let activeTabletId = 'irradiated';
+        let searchMode = 'and';
+        let currentLeague = localStorage.getItem('poe2_tablet_league') || FALLBACK_LEAGUE;
+        let customLeagueValue = localStorage.getItem('poe2_tablet_custom_league') || '';
+
+        const decodedModsCache = {};
+        const baseQueryCache = {};
+        const selectionState = {};
+
+        /* =========================================================
+           5. Utility Helpers
+           ========================================================= */
         function getActiveTablet() {
-            return TABLETS.find(tab => tab.id === activeTabletId) || TABLETS[0];
-        }
-
-        function applyTheme(tablet) {
-            const root = document.documentElement;
-            root.style.setProperty('--accent', tablet.accent);
-            root.style.setProperty('--accent-rgb', tablet.accentRgb);
-        }
-
-        function renderTabs() {
-            const extraContainer = document.getElementById('extraTabs');
-            const coreContainer = document.getElementById('coreTabs');
-            if (!extraContainer || !coreContainer) return;
-
-            extraContainer.innerHTML = '';
-            coreContainer.innerHTML = '';
-
-            TABLETS.forEach(tablet => {
-                const isActive = tablet.id === activeTabletId;
-                const modsCount = (decodedModsCache[tablet.id] || []).length;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border text-left transition ${
-                    isActive
-                        ? 'border-[var(--accent)] bg-[rgba(var(--accent-rgb),0.14)] text-white shadow-sm'
-                        : 'border-[#232730] bg-[#0e1014] hover:bg-[#1a1d24] text-slate-300'
-                }`;
-                btn.innerHTML = `
-                    <span class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${tablet.accent};"></span>
-                        <span class="text-xs sm:text-sm font-semibold truncate">${escapeHtml(tablet.name)}</span>
-                    </span>
-                    ${modsCount > 0 ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-black/30 text-slate-300">${modsCount}</span>` : ''}
-                `;
-                btn.addEventListener('click', () => selectTablet(tablet.id));
-
-                if (tablet.category === 'extra') {
-                    extraContainer.appendChild(btn);
-                } else {
-                    coreContainer.appendChild(btn);
-                }
-            });
+            return TABLETS.find(t => t.id === activeTabletId) || TABLETS[0];
         }
 
         function escapeHtml(str) {
-            return String(str || '')
+            return String(str ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -528,27 +405,52 @@
 
         function formatLabelWithHighlight(label) {
             const safe = escapeHtml(label);
-            return safe.replace(/(\(\d+(?:\.\d+)?[—-]\d+(?:\.\d+)?\)%?|\b\d+(?:\.\d+)?%?)/g, '<span class="mod-range">$1</span>');
+            // Highlight numeric ranges like (10—15)%, +(30—40)%, (1—2), percentages, and standalone numbers
+            return safe.replace(/(\+?\(\d+[—–-]\d+\)%?|\+?\d+%|\b\d+\b)/g, '<span class="range-highlight">$1</span>');
         }
 
         let toastTimer = null;
-        function showToast(message) {
+        function showToast(msg) {
             const toast = document.getElementById('toast');
-            if (!toast) return;
-            toast.textContent = message;
-            toast.classList.remove('hidden', 'toast-anim');
-            void toast.offsetWidth;
-            toast.classList.add('toast-anim');
-            if (toastTimer) clearTimeout(toastTimer);
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2400);
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
         }
 
+        function applyTheme(tablet) {
+            document.documentElement.style.setProperty('--accent', tablet.accent);
+            document.documentElement.style.setProperty('--accent-rgb', tablet.accentRgb);
+        }
+
+        function getEffectiveLeague() {
+            const select = document.getElementById('leagueSelect');
+            if (select.value === '__custom__') {
+                const custom = document.getElementById('customLeagueInput').value.trim();
+                return custom || FALLBACK_LEAGUE;
+            }
+            return select.value;
+        }
+
+        function rewriteUrlLeague(url, leagueName) {
+            const encodedLeague = encodeURIComponent(leagueName);
+            return url.replace(/(\/trade\/search\/poe2\/)[^/]+(\/)/, `$1${encodedLeague}$2`);
+        }
+
+        /* =========================================================
+           6. Gzip + Base64URL Encode/Decode
+           ========================================================= */
         function base64UrlToUint8Array(base64Url) {
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-            const binary = atob(padded);
+            let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            while (base64.length % 4 !== 0) {
+                base64 += '=';
+            }
+            const binary = atob(base64);
             const bytes = new Uint8Array(binary.length);
             for (let i = 0; i < binary.length; i++) {
                 bytes[i] = binary.charCodeAt(i);
@@ -565,499 +467,471 @@
         }
 
         async function decodeTradeUrl(url) {
-            const parts = String(url || '').trim().split('/');
-            const hash = parts[parts.length - 1];
-            const bytes = base64UrlToUint8Array(hash);
-            const stream = new ReadableStream({
-                start(controller) {
-                    controller.enqueue(bytes);
-                    controller.close();
-                }
-            }).pipeThrough(new DecompressionStream('gzip'));
-            const text = await new Response(stream).text();
+            if (!url || typeof url !== 'string' || !url.includes('/')) {
+                throw new Error('Empty or invalid trade URL');
+            }
+            const parts = url.split('/');
+            const encoded = parts[parts.length - 1];
+            if (!encoded) {
+                throw new Error('Missing encoded payload in trade URL');
+            }
+            const compressedBytes = base64UrlToUint8Array(encoded);
+            if (!compressedBytes || compressedBytes.length === 0) {
+                throw new Error('Empty compressed payload');
+            }
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            const writePromise = writer.write(compressedBytes).then(() => writer.close());
+            const readPromise = new Response(ds.readable).arrayBuffer();
+            const [, decompressedBuffer] = await Promise.all([writePromise, readPromise]);
+            const text = new TextDecoder().decode(decompressedBuffer);
             return JSON.parse(text);
         }
 
+        async function encodeTradeQuery(queryObj) {
+            const jsonText = JSON.stringify(queryObj);
+            const cs = new CompressionStream('gzip');
+            const writer = cs.writable.getWriter();
+            writer.write(new TextEncoder().encode(jsonText));
+            writer.close();
+            const compressedBuffer = await new Response(cs.readable).arrayBuffer();
+            const encoded = uint8ArrayToBase64Url(new Uint8Array(compressedBuffer));
+            const league = encodeURIComponent(getEffectiveLeague());
+            return `https://pathofexile2.com/trade/search/poe2/${league}/${encoded}`;
+        }
+
+        /* =========================================================
+           7. Mod Extraction & Mapping (Exact 1:1 with PoE2DB & Trade modsUrl)
+           ========================================================= */
         function extractAndMapStats(parsedJson, tablet) {
             const statsGroups = (parsedJson && parsedJson.query && parsedJson.query.stats) || (parsedJson && parsedJson.stats) || [];
             const statIds = [];
             statsGroups.forEach(g => {
                 (g.filters || []).forEach(f => {
-                    if (f && f.id) statIds.push(f.id);
+                    if (f && f.id) {
+                        statIds.push(f.id);
+                    }
                 });
             });
 
-            const orderedDefs = tablet.modDefs || [];
+            const prefixDefs = (tablet.prefixes || []).map(label => ({ group: 'Prefix', label }));
+            const suffixDefs = (tablet.suffixes || []).map(label => ({ group: 'Suffix', label }));
+            const orderedDefs = [...prefixDefs, ...suffixDefs];
+
             const total = Math.max(statIds.length, orderedDefs.length);
             const result = [];
 
             for (let i = 0; i < total; i++) {
                 const statId = statIds[i] || `${tablet.id}.stat_${i + 1}`;
                 const def = orderedDefs[i];
-                const group = def ? def.group : (i < 13 ? 'Prefix' : 'Suffix');
-                const defaultLabel = def ? def.label : statId;
-                result.push({ id: statId, group, defaultLabel });
+                const group = i < prefixDefs.length ? 'Prefix' : 'Suffix';
+                const label = (def && def.label) || `Modifier #${i + 1} (${statId})`;
+                result.push({ uid: `${i}:${statId}`, id: statId, group, label });
             }
 
             return result;
         }
 
-        // App State
-        let activeTabletId = 'irradiated';
-        let searchMode = 'and'; // 'and' | 'count'
-        let currentLang = localStorage.getItem('poe2_tablet_lang') === 'th' ? 'th' : 'en';
-        let currentLeague = localStorage.getItem('poe2_tablet_league') || DEFAULT_LEAGUE;
-        let decodedModsCache = {};  // { tabletId: [{ id, group, defaultLabel }] }
-        let baseQueryCache = {};    // { tabletId: parsedJsonObject }
-        let selectionState = {};    // { tabletId: { statId: { selected, min, max } } }
-
-        // UI Translations (keeps proper nouns, tablet names, Base Prefix/Suffix, AND/COUNT, Min/Max & mod text in English)
-        const I18N = {
-            en: {
-                subtitle: 'Click any modifier card to select it, optionally set Min/Max values, and open the PoE 2 Trade search directly.',
-                openBaseHeader: 'Open Base Tablet Search',
-                coreMechanics: 'Content Tablets (6)',
-                secondaryTablets: 'Utility Tablets (2)',
-                searchPlaceholder: 'Search modifiers...',
-                clearAll: 'Clear All Selected',
-                selectedLabel: 'Selected:',
-                leagueLabel: 'League:',
-                customLeaguePlaceholder: 'Enter league name...',
-                copyUrl: 'Copy URL',
-                openTrade: 'Open PoE 2 Trade',
-                decoding: 'Decoding tablet modifiers...',
-                loadingFor: (name) => `Loading modifiers for ${name}...`,
-                noMatch: (q) => `No modifiers match "${q}"`,
-                modCount: (n) => `${n} ${n === 1 ? 'mod' : 'mods'}`,
-                selectedBadge: (n) => `${n} selected`,
-                clearedToast: 'Cleared all selected modifiers',
-                copiedToast: 'Trade URL copied to clipboard!',
-                failedDecode: (name) => `Failed to decode ${name} modifiers`,
-                failedGen: 'Failed to generate trade URL'
-            },
-            th: {
-                subtitle: 'คลิกการ์ดม็อดที่ต้องการเพื่อเลือก กำหนดค่า Min/Max เพิ่มเติมได้ แล้วกดเปิดหน้าค้นหา PoE 2 Trade ได้ทันที',
-                openBaseHeader: 'เปิดหน้าค้นหาแท็บเล็ตเปล่า',
-                coreMechanics: 'แท็บเล็ตคอนเทนต์ (6)',
-                secondaryTablets: 'แท็บเล็ตเสริม / ยูทิลิตี้ (2)',
-                searchPlaceholder: 'ค้นหาชื่อม็อด...',
-                clearAll: 'ล้างที่เลือกทั้งหมด',
-                selectedLabel: 'เลือกแล้ว:',
-                leagueLabel: 'ลีก:',
-                customLeaguePlaceholder: 'พิมพ์ชื่อลีก...',
-                copyUrl: 'คัดลอกลิงก์',
-                openTrade: 'เปิด PoE 2 Trade',
-                decoding: 'กำลังถอดรหัสม็อดแท็บเล็ต...',
-                loadingFor: (name) => `กำลังโหลดม็อดของ ${name}...`,
-                noMatch: (q) => `ไม่พบม็อดที่ตรงกับ "${q}"`,
-                modCount: (n) => `${n} ม็อด`,
-                selectedBadge: (n) => `เลือกแล้ว ${n}`,
-                clearedToast: 'ล้างม็อดที่เลือกทั้งหมดแล้ว',
-                copiedToast: 'คัดลอกลิงก์ Trade เรียบร้อยแล้ว!',
-                failedDecode: (name) => `ถอดรหัสม็อดของ ${name} ไม่สำเร็จ`,
-                failedGen: 'สร้างลิงก์ Trade ไม่สำเร็จ'
-            }
-        };
-
-        function t(key) {
-            return I18N[currentLang][key];
-        }
-
-        function setLanguage(lang) {
-            currentLang = lang === 'th' ? 'th' : 'en';
-            localStorage.setItem('poe2_tablet_lang', currentLang);
-            document.documentElement.lang = currentLang;
-
-            const enBtn = document.getElementById('langEnBtn');
-            const thBtn = document.getElementById('langThBtn');
-            if (currentLang === 'en') {
-                enBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition accent-bg text-white';
-                thBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
-            } else {
-                thBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition accent-bg text-white';
-                enBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
-            }
-
-            document.getElementById('headerSubtitle').textContent = t('subtitle');
-            document.getElementById('openBaseHeaderBtn').textContent = t('openBaseHeader');
-            document.getElementById('coreSectionLabel').textContent = t('coreMechanics');
-            document.getElementById('extraSectionLabel').textContent = t('secondaryTablets');
-            document.getElementById('modSearchInput').placeholder = t('searchPlaceholder');
-            document.getElementById('clearSelectionBtn').textContent = t('clearAll');
-            document.getElementById('selectedLabel').textContent = t('selectedLabel');
-            document.getElementById('leagueLabel').textContent = t('leagueLabel');
-            document.getElementById('customLeagueInput').placeholder = t('customLeaguePlaceholder');
-            document.getElementById('copyLinkLabel').textContent = t('copyUrl');
-            document.getElementById('openTradeLabel').textContent = t('openTrade');
-
-            updateSelectedUI();
-            renderModList();
-        }
-
-        function initLeagueSelector() {
-            const selectEl = document.getElementById('leagueSelect');
-            const customInput = document.getElementById('customLeagueInput');
-            const presets = [
-                'Conquerors of Wraeclast',
-                'HC Conquerors of Wraeclast',
-                'Standard',
-                'Hardcore',
-                'Early Access',
-                'HC Early Access'
-            ];
-
-            if (presets.includes(currentLeague)) {
-                selectEl.value = currentLeague;
-                customInput.classList.add('hidden');
-            } else {
-                selectEl.value = '__custom__';
-                customInput.value = currentLeague;
-                customInput.classList.remove('hidden');
-            }
-
-            const updateLeagueSubtitle = () => {
-                const sub = document.querySelector('header .uppercase');
-                if (sub) sub.textContent = `Path of Exile 2 \u2022 ${currentLeague}`;
-            };
-            updateLeagueSubtitle();
-
-            selectEl.addEventListener('change', () => {
-                if (selectEl.value === '__custom__') {
-                    customInput.classList.remove('hidden');
-                    customInput.focus();
-                    const customVal = customInput.value.trim();
-                    if (customVal) {
-                        currentLeague = customVal;
-                        localStorage.setItem('poe2_tablet_league', currentLeague);
-                        updateLeagueSubtitle();
+        async function ensureTabletLoaded(tablet) {
+            if (!baseQueryCache[tablet.id]) {
+                if (tablet.baseUrl) {
+                    try {
+                        baseQueryCache[tablet.id] = await decodeTradeUrl(tablet.baseUrl);
+                    } catch (e) {
+                        baseQueryCache[tablet.id] = { status: { option: 'securable' }, type: tablet.tradeType, stats: [{ type: 'and', filters: [] }] };
                     }
                 } else {
-                    customInput.classList.add('hidden');
-                    currentLeague = selectEl.value;
-                    localStorage.setItem('poe2_tablet_league', currentLeague);
-                    updateLeagueSubtitle();
+                    baseQueryCache[tablet.id] = { status: { option: 'securable' }, type: tablet.tradeType, stats: [{ type: 'and', filters: [] }] };
                 }
-            });
+            }
 
-            customInput.addEventListener('input', () => {
-                const val = customInput.value.trim();
-                currentLeague = val || DEFAULT_LEAGUE;
-                localStorage.setItem('poe2_tablet_league', currentLeague);
-                updateLeagueSubtitle();
-            });
-        }
+            if (!decodedModsCache[tablet.id]) {
+                if (tablet.modsUrl) {
+                    try {
+                        const parsed = await decodeTradeUrl(tablet.modsUrl);
+                        decodedModsCache[tablet.id] = extractAndMapStats(parsed, tablet);
+                    } catch (e) {
+                        // Graceful fallback using readable prefix/suffix arrays directly
+                        decodedModsCache[tablet.id] = extractAndMapStats(null, tablet);
+                    }
+                } else {
+                    decodedModsCache[tablet.id] = extractAndMapStats(null, tablet);
+                }
+            }
 
-        function updateSelectedUI() {
-            const tabState = selectionState[activeTabletId] || {};
-            const count = Object.values(tabState).filter(v => v.selected).length;
-            const selectedCountEl = document.getElementById('selectedCount');
-            const selectedBadgeTop = document.getElementById('selectedBadgeTop');
-            if (selectedCountEl) selectedCountEl.textContent = count;
-            if (selectedBadgeTop) {
-                selectedBadgeTop.textContent = t('selectedBadge')(count);
-                selectedBadgeTop.classList.toggle('hidden', count === 0);
+            if (!selectionState[tablet.id]) {
+                selectionState[tablet.id] = {};
             }
         }
 
-        async function encodeTradeQuery(queryObj) {
-            const rawBytes = new TextEncoder().encode(JSON.stringify(queryObj));
-            const stream = new ReadableStream({
-                start(controller) {
-                    controller.enqueue(rawBytes);
-                    controller.close();
-                }
-            }).pipeThrough(new CompressionStream('gzip'));
-            const compressedBuffer = await new Response(stream).arrayBuffer();
-            return getTradePrefix(currentLeague) + uint8ArrayToBase64Url(new Uint8Array(compressedBuffer));
+        /* =========================================================
+           8. UI Rendering
+           ========================================================= */
+        function applyLanguageUI() {
+            const t = I18N[currentLang];
+            document.documentElement.lang = currentLang;
+            document.getElementById('headerSubtitle').textContent = t.subtitle;
+            document.getElementById('utilityLabel').textContent = t.utilityLabel;
+            document.getElementById('contentLabel').textContent = t.contentLabel;
+            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('clearBtn').textContent = t.clearBtn;
+            document.getElementById('selectedCountLabel').textContent = t.selectedWord;
+            document.getElementById('copyUrlBtn').textContent = t.copyUrl;
+            document.getElementById('openTradeLabel').textContent = t.openTrade;
+
+            const enBadge = document.getElementById('langEnBadge');
+            const thBadge = document.getElementById('langThBadge');
+            if (currentLang === 'en') {
+                enBadge.className = 'text-white';
+                thBadge.className = 'text-zinc-500';
+            } else {
+                enBadge.className = 'text-zinc-500';
+                thBadge.className = 'text-white';
+            }
+            updateSelectedUI();
         }
 
-        function createModCard(mod, tabState) {
-            const st = tabState[mod.id] || { selected: false, min: '', max: '' };
-            const rawLabel = mod.defaultLabel;
+        function renderTabs() {
+            const utilityGrid = document.getElementById('utilityTabsGrid');
+            const contentGrid = document.getElementById('contentTabsGrid');
+            utilityGrid.innerHTML = '';
+            contentGrid.innerHTML = '';
 
+            TABLETS.forEach(tablet => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${tablet.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
+                btn.style.setProperty('--btn-accent', tablet.accent);
+                btn.style.setProperty('--btn-rgb', tablet.accentRgb);
+
+                const tabState = selectionState[tablet.id] || {};
+                const selectedCount = Object.values(tabState).filter(v => v.selected).length;
+
+                btn.innerHTML = `
+                    <span class="flex items-center gap-2 min-w-0">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tablet.accent}; box-shadow:0 0 8px rgba(${tablet.accentRgb},0.7);"></span>
+                        <span class="text-sm font-semibold truncate">${escapeHtml(tablet.name)}</span>
+                    </span>
+                    ${selectedCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-md text-zinc-950 shrink-0" style="background:${tablet.accent}">${selectedCount}</span>` : ''}
+                `;
+
+                btn.addEventListener('click', () => switchTablet(tablet.id));
+
+                if (tablet.category === 'utility') {
+                    utilityGrid.appendChild(btn);
+                } else {
+                    contentGrid.appendChild(btn);
+                }
+            });
+        }
+
+        function createModCard(mod, tablet, tabState) {
+            const st = tabState[mod.uid] || { selected: false, min: '', max: '' };
             const card = document.createElement('div');
-            card.className = `mod-card cursor-pointer select-none flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 px-4 py-3 rounded-xl ${
-                st.selected ? 'is-selected' : ''
-            }`;
+            card.className = `mod-card rounded-xl p-3 cursor-pointer select-none ${st.selected ? 'active' : ''}`;
 
             card.innerHTML = `
-                <div class="flex-1 min-w-0">
-                    <span class="label-text text-sm font-medium leading-snug ${st.selected ? 'text-white' : 'text-slate-200'}">${formatLabelWithHighlight(rawLabel)}</span>
-                </div>
-
-                <div class="val-controls flex items-center gap-2 flex-shrink-0">
-                    <div class="flex items-center bg-[#13151a] border border-[#232730] rounded-lg overflow-hidden focus-within:border-[var(--accent)] transition-colors">
-                        <span class="text-[11px] text-slate-500 px-2 border-r border-[#232730]">Min</span>
-                        <input type="number" step="any" placeholder="-" value="${escapeHtml(st.min)}" data-field="min"
-                            class="val-input w-16 bg-transparent px-2 py-1.5 text-xs text-slate-100 focus:outline-none text-center placeholder:text-slate-600">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="text-xs sm:text-[13px] leading-relaxed text-zinc-200 flex-1">
+                        ${formatLabelWithHighlight(mod.label)}
                     </div>
-                    <div class="flex items-center bg-[#13151a] border border-[#232730] rounded-lg overflow-hidden focus-within:border-[var(--accent)] transition-colors">
-                        <span class="text-[11px] text-slate-500 px-2 border-r border-[#232730]">Max</span>
-                        <input type="number" step="any" placeholder="-" value="${escapeHtml(st.max)}" data-field="max"
-                            class="val-input w-16 bg-transparent px-2 py-1.5 text-xs text-slate-100 focus:outline-none text-center placeholder:text-slate-600">
+                    <div class="flex items-center gap-1.5 shrink-0 input-zone">
+                        <input type="number" step="any" placeholder="Min" value="${escapeHtml(st.min)}"
+                               class="min-input w-16 px-2 py-1 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-xs text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
+                        <input type="number" step="any" placeholder="Max" value="${escapeHtml(st.max)}"
+                               class="max-input w-16 px-2 py-1 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-xs text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
                     </div>
                 </div>
             `;
 
-            const setSelectedVisual = (isSelected) => {
-                card.classList.toggle('is-selected', isSelected);
-                const textEl = card.querySelector('.label-text');
-                textEl.classList.toggle('text-white', isSelected);
-                textEl.classList.toggle('text-slate-200', !isSelected);
-            };
+            const minInput = card.querySelector('.min-input');
+            const maxInput = card.querySelector('.max-input');
+            const inputZone = card.querySelector('.input-zone');
 
-            // Clicking anywhere on card toggles selection
+            // Prevent clicking inputs from toggling card selection
+            inputZone.addEventListener('click', e => e.stopPropagation());
+
+            minInput.addEventListener('input', () => {
+                if (!selectionState[tablet.id][mod.uid]) {
+                    selectionState[tablet.id][mod.uid] = { selected: false, statId: mod.id, min: '', max: '' };
+                }
+                selectionState[tablet.id][mod.uid].min = minInput.value;
+                if (minInput.value !== '' && !selectionState[tablet.id][mod.uid].selected) {
+                    selectionState[tablet.id][mod.uid].selected = true;
+                    card.classList.add('active');
+                    updateSelectedUI();
+                    renderTabs();
+                }
+            });
+
+            maxInput.addEventListener('input', () => {
+                if (!selectionState[tablet.id][mod.uid]) {
+                    selectionState[tablet.id][mod.uid] = { selected: false, statId: mod.id, min: '', max: '' };
+                }
+                selectionState[tablet.id][mod.uid].max = maxInput.value;
+                if (maxInput.value !== '' && !selectionState[tablet.id][mod.uid].selected) {
+                    selectionState[tablet.id][mod.uid].selected = true;
+                    card.classList.add('active');
+                    updateSelectedUI();
+                    renderTabs();
+                }
+            });
+
             card.addEventListener('click', () => {
-                if (!tabState[mod.id]) tabState[mod.id] = { selected: false, min: '', max: '' };
-                tabState[mod.id].selected = !tabState[mod.id].selected;
-                setSelectedVisual(tabState[mod.id].selected);
+                if (!selectionState[tablet.id][mod.uid]) {
+                    selectionState[tablet.id][mod.uid] = { selected: false, statId: mod.id, min: '', max: '' };
+                }
+                const next = !selectionState[tablet.id][mod.uid].selected;
+                selectionState[tablet.id][mod.uid].selected = next;
+                card.classList.toggle('active', next);
                 updateSelectedUI();
-            });
-
-            // Prevent clicks inside Min/Max from toggling card
-            card.querySelector('.val-controls').addEventListener('click', (e) => {
-                e.stopPropagation();
-            });
-
-            // Typing a value auto-selects the card
-            card.querySelectorAll('.val-input').forEach(inp => {
-                inp.addEventListener('input', (e) => {
-                    const field = e.target.dataset.field;
-                    if (!tabState[mod.id]) tabState[mod.id] = { selected: false, min: '', max: '' };
-                    tabState[mod.id][field] = e.target.value;
-                    if (e.target.value !== '' && !tabState[mod.id].selected) {
-                        tabState[mod.id].selected = true;
-                        setSelectedVisual(true);
-                        updateSelectedUI();
-                    }
-                });
+                renderTabs();
             });
 
             return card;
         }
 
-        function renderModList() {
-            const container = document.getElementById('modListContainer');
+        function renderModLists() {
             const tablet = getActiveTablet();
-            const searchQuery = document.getElementById('modSearchInput').value.trim().toLowerCase();
             const mods = decodedModsCache[tablet.id] || [];
+            const tabState = selectionState[tablet.id] || {};
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const t = I18N[currentLang];
 
-            document.getElementById('modCountBadge').textContent = t('modCount')(mods.length);
+            const prefixes = mods.filter(m => m.group === 'Prefix' && (!query || m.label.toLowerCase().includes(query)));
+            const suffixes = mods.filter(m => m.group === 'Suffix' && (!query || m.label.toLowerCase().includes(query)));
 
-            if (mods.length === 0) {
-                container.innerHTML = `<div class="py-12 text-center text-sm text-slate-500">${escapeHtml(t('loadingFor')(tablet.name))}</div>`;
-                return;
+            const prefixList = document.getElementById('prefixList');
+            const suffixList = document.getElementById('suffixList');
+            prefixList.innerHTML = '';
+            suffixList.innerHTML = '';
+
+            if (prefixes.length === 0) {
+                prefixList.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">${t.noModsMatch}</p>`;
+            } else {
+                prefixes.forEach(m => prefixList.appendChild(createModCard(m, tablet, tabState)));
             }
 
-            const filtered = mods.filter(m => {
-                const label = m.defaultLabel.toLowerCase();
-                return label.includes(searchQuery) || m.id.toLowerCase().includes(searchQuery);
-            });
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<div class="py-10 text-center text-sm text-slate-500">${escapeHtml(t('noMatch')(searchQuery))}</div>`;
-                return;
+            if (suffixes.length === 0) {
+                suffixList.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">${t.noModsMatch}</p>`;
+            } else {
+                suffixes.forEach(m => suffixList.appendChild(createModCard(m, tablet, tabState)));
             }
 
-            if (!selectionState[tablet.id]) selectionState[tablet.id] = {};
-            const tabState = selectionState[tablet.id];
-
-            container.innerHTML = '';
-
-            const prefixMods = filtered.filter(m => m.group === 'Prefix');
-            const suffixMods = filtered.filter(m => m.group === 'Suffix');
-
-            // Responsive 2-column grid: stacked on mobile, side-by-side (Prefix left, Suffix right) on desktop
-            const gridWrapper = document.createElement('div');
-            gridWrapper.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6 items-start';
-
-            const buildSectionColumn = (title, items) => {
-                const col = document.createElement('div');
-                col.className = 'space-y-2 min-w-0';
-                if (items.length === 0) return col;
-
-                const header = document.createElement('div');
-                header.className = 'section-header-bar flex items-center justify-between gap-3 px-4 py-2.5 mt-1 mb-2.5 rounded-r-xl border-y border-r border-[#232730]';
-                header.innerHTML = `
-                    <span class="text-[15px] sm:text-base font-bold tracking-wide text-slate-100">${title}</span>
-                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full accent-soft-bg accent-text whitespace-nowrap">${t('modCount')(items.length)}</span>
-                `;
-                col.appendChild(header);
-                items.forEach(mod => col.appendChild(createModCard(mod, tabState)));
-                return col;
-            };
-
-            if (prefixMods.length > 0 || suffixMods.length > 0) {
-                gridWrapper.appendChild(buildSectionColumn('Base Prefix', prefixMods));
-                gridWrapper.appendChild(buildSectionColumn('Base Suffix', suffixMods));
-                container.appendChild(gridWrapper);
-            }
-        }
-
-        async function selectTablet(id) {
-            activeTabletId = id;
-            const tablet = getActiveTablet();
-            applyTheme(tablet);
-            renderTabs();
-
-            document.getElementById('activeTabletTitle').textContent = `${tablet.name} Tablet`;
-
-            // Decode Base URL once
-            if (!baseQueryCache[id]) {
-                try {
-                    baseQueryCache[id] = await decodeTradeUrl(tablet.baseUrl);
-                } catch (e) {
-                    console.warn('Could not decode baseUrl for', id, e);
-                }
-            }
-
-            // Decode Mods URL once
-            if (!decodedModsCache[id]) {
-                renderModList();
-                try {
-                    const parsedMods = await decodeTradeUrl(tablet.modsUrl);
-                    decodedModsCache[id] = extractAndMapStats(parsedMods, tablet);
-                    renderTabs();
-                } catch (e) {
-                    console.error('Could not decode modsUrl for', id, e);
-                    showToast(t('failedDecode')(tablet.name));
-                    decodedModsCache[id] = [];
-                }
-            }
-
-            renderModList();
+            document.getElementById('prefixCountBadge').textContent = `${prefixes.length} ${t.modsWord}`;
+            document.getElementById('suffixCountBadge').textContent = `${suffixes.length} ${t.modsWord}`;
             updateSelectedUI();
         }
 
-        // ============================================================
-        // 5. SEARCH MODE & TRADE URL GENERATION
-        // ============================================================
-        function setSearchMode(mode) {
-            searchMode = mode;
-            const andBtn = document.getElementById('modeAndBtn');
-            const countBtn = document.getElementById('modeCountBtn');
-            const minWrapper = document.getElementById('countMinWrapper');
+        function updateSelectedUI() {
+            const tablet = getActiveTablet();
+            const mods = decodedModsCache[tablet.id] || [];
+            const tabState = selectionState[tablet.id] || {};
+            const selectedCount = Object.values(tabState).filter(v => v.selected).length;
+            const t = I18N[currentLang];
 
-            if (mode === 'and') {
-                andBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition accent-bg text-white';
-                countBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
-                minWrapper.classList.add('hidden');
-                minWrapper.classList.remove('flex');
-            } else {
-                countBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition accent-bg text-white';
-                andBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-slate-200';
-                minWrapper.classList.remove('hidden');
-                minWrapper.classList.add('flex');
-            }
+            document.getElementById('selectedCountNum').textContent = selectedCount;
+            document.getElementById('activeTabletBadge').textContent = `${tablet.name} — ${selectedCount}/${mods.length} ${t.selectedWord}`;
         }
 
+        async function switchTablet(tabletId) {
+            activeTabletId = tabletId;
+            const tablet = getActiveTablet();
+            applyTheme(tablet);
+            renderTabs();
+            await ensureTabletLoaded(tablet);
+            renderModLists();
+        }
+
+        /* =========================================================
+           9. Build Trade URL (Strictly preserves baseUrl JSON)
+           ========================================================= */
         async function buildGeneratedUrl() {
             const tablet = getActiveTablet();
             const tabState = selectionState[tablet.id] || {};
             const selectedEntries = Object.entries(tabState).filter(([, v]) => v.selected);
 
-            if (selectedEntries.length === 0) {
-                return rewriteUrlLeague(tablet.baseUrl, currentLeague);
-            }
-
             let baseObj = baseQueryCache[tablet.id];
             if (!baseObj) {
-                baseObj = await decodeTradeUrl(tablet.baseUrl);
+                if (tablet.baseUrl) {
+                    try {
+                        baseObj = await decodeTradeUrl(tablet.baseUrl);
+                    } catch (e) {
+                        baseObj = { status: { option: 'securable' }, type: tablet.tradeType, stats: [{ type: 'and', filters: [] }] };
+                    }
+                } else {
+                    baseObj = { status: { option: 'securable' }, type: tablet.tradeType, stats: [{ type: 'and', filters: [] }] };
+                }
                 baseQueryCache[tablet.id] = baseObj;
             }
 
+            // Deep-clone to preserve ALL existing root-level fields (status, type, filters, etc.)
             const cloned = JSON.parse(JSON.stringify(baseObj));
-
-            const filters = selectedEntries.map(([statId, st]) => {
-                const filterObj = { id: statId };
-                const value = {};
-                if (st.min !== '' && !isNaN(Number(st.min))) value.min = Number(st.min);
-                if (st.max !== '' && !isNaN(Number(st.max))) value.max = Number(st.max);
-                if (Object.keys(value).length > 0) filterObj.value = value;
-                return filterObj;
-            });
-
-            const statGroup = { type: searchMode, filters };
-            if (searchMode === 'count') {
-                const rawMin = Number(document.getElementById('countMinInput').value);
-                if (!isNaN(rawMin) && rawMin >= 1) {
-                    statGroup.value = { min: Math.floor(rawMin) };
-                }
+            // Ensure no nested "query" wrapper is ever added
+            if ('query' in cloned) {
+                delete cloned.query;
             }
+            // Always set root-level tablet type so PoE 2 Trade searches the selected tablet
+            cloned.type = tablet.tradeType;
+            // Build clean filters: only include REAL PoE 2 stat IDs (never send fallback *.stat_1 IDs)
+            const seenStatIds = new Set();
+            const filters = selectedEntries
+                .map(([uid, st]) => {
+                    const statId = st.statId || (uid.includes(':') ? uid.split(':').slice(1).join(':') : uid);
+                    return [statId, st];
+                })
+                .filter(([statId]) => {
+                    if (!/^(explicit|implicit|enchant|fractured|desecrated|scourge)\./.test(statId)) return false;
+                    if (seenStatIds.has(statId)) return false;
+                    seenStatIds.add(statId);
+                    return true;
+                })
+                .map(([statId, st]) => {
+                    const filterObj = { id: statId, disabled: false };
+                    const value = {};
+                    if (st.min !== '' && st.min !== null && st.min !== undefined && !isNaN(Number(st.min))) {
+                        value.min = Number(st.min);
+                    }
+                    if (st.max !== '' && st.max !== null && st.max !== undefined && !isNaN(Number(st.max))) {
+                        value.max = Number(st.max);
+                    }
+                    if (Object.keys(value).length > 0) {
+                        filterObj.value = value;
+                    }
+                    return filterObj;
+                });
 
-            if (cloned.query) {
-                cloned.query.stats = [statGroup];
-            } else {
+            if (filters.length > 0) {
+                const statGroup = { type: searchMode, filters };
+                if (searchMode === 'count') {
+                    const rawMin = Number(document.getElementById('countMinInput').value);
+                    if (!isNaN(rawMin) && rawMin >= 1) {
+                        statGroup.value = { min: Math.floor(rawMin) };
+                    }
+                }
+                // Write directly to root-level stats
                 cloned.stats = [statGroup];
+            } else {
+                // Keep valid empty stats group so PoE 2 Trade still loads the tablet type cleanly
+                cloned.stats = [{ type: 'and', filters: [] }];
             }
 
             return await encodeTradeQuery(cloned);
         }
 
-        function fallbackCopyText(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-            } finally {
-                document.body.removeChild(ta);
+        /* =========================================================
+           10. Event Listeners & Init
+           ========================================================= */
+        function setupLeagueControls() {
+            const select = document.getElementById('leagueSelect');
+            const customInput = document.getElementById('customLeagueInput');
+
+            const leagueList = (typeof LEAGUES !== 'undefined' && Array.isArray(LEAGUES) && LEAGUES.length > 0)
+                ? LEAGUES
+                : [FALLBACK_LEAGUE];
+
+            select.innerHTML = '';
+            leagueList.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+            const customOpt = document.createElement('option');
+            customOpt.value = '__custom__';
+            customOpt.textContent = 'Custom League...';
+            select.appendChild(customOpt);
+
+            const standardOptions = Array.from(select.options).map(o => o.value);
+            if (standardOptions.includes(currentLeague)) {
+                select.value = currentLeague;
+            } else {
+                select.value = '__custom__';
+                customInput.value = currentLeague;
+                customInput.classList.remove('hidden');
             }
+
+            select.addEventListener('change', () => {
+                if (select.value === '__custom__') {
+                    customInput.classList.remove('hidden');
+                    customInput.value = customLeagueValue;
+                    customInput.focus();
+                    localStorage.setItem('poe2_tablet_league', customLeagueValue || FALLBACK_LEAGUE);
+                } else {
+                    customInput.classList.add('hidden');
+                    currentLeague = select.value;
+                    localStorage.setItem('poe2_tablet_league', currentLeague);
+                }
+            });
+
+            customInput.addEventListener('input', () => {
+                customLeagueValue = customInput.value.trim();
+                localStorage.setItem('poe2_tablet_custom_league', customLeagueValue);
+                localStorage.setItem('poe2_tablet_league', customLeagueValue || FALLBACK_LEAGUE);
+            });
         }
 
-        // ============================================================
-        // 6. EVENT LISTENERS & INIT
-        // ============================================================
-        document.getElementById('modSearchInput').addEventListener('input', () => {
-            renderModList();
-        });
+        function setupEvents() {
+            document.getElementById('langToggleBtn').addEventListener('click', () => {
+                currentLang = currentLang === 'th' ? 'en' : 'th';
+                localStorage.setItem('poe2_tablet_lang', currentLang);
+                applyLanguageUI();
+                renderModLists();
+            });
 
-        document.getElementById('clearSelectionBtn').addEventListener('click', () => {
-            selectionState[activeTabletId] = {};
-            renderModList();
-            updateSelectedUI();
-            showToast(t('clearedToast'));
-        });
+            document.getElementById('searchInput').addEventListener('input', renderModLists);
 
-        document.getElementById('langEnBtn').addEventListener('click', () => setLanguage('en'));
-        document.getElementById('langThBtn').addEventListener('click', () => setLanguage('th'));
+            document.getElementById('clearBtn').addEventListener('click', () => {
+                selectionState[activeTabletId] = {};
+                renderTabs();
+                renderModLists();
+                showToast(I18N[currentLang].clearedToast);
+            });
 
-        document.getElementById('modeAndBtn').addEventListener('click', () => setSearchMode('and'));
-        document.getElementById('modeCountBtn').addEventListener('click', () => setSearchMode('count'));
+            const modeAndBtn = document.getElementById('modeAndBtn');
+            const modeCountBtn = document.getElementById('modeCountBtn');
+            const countMinWrapper = document.getElementById('countMinWrapper');
 
-        document.getElementById('openBaseHeaderBtn').addEventListener('click', () => {
-            window.open(rewriteUrlLeague(getActiveTablet().baseUrl, currentLeague), '_blank', 'noopener');
-        });
+            modeAndBtn.addEventListener('click', () => {
+                searchMode = 'and';
+                modeAndBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white';
+                modeCountBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white';
+                countMinWrapper.classList.add('hidden');
+            });
 
-        document.getElementById('copyLinkBtn').addEventListener('click', async () => {
-            try {
+            modeCountBtn.addEventListener('click', () => {
+                searchMode = 'count';
+                modeCountBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white';
+                modeAndBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white';
+                countMinWrapper.classList.remove('hidden');
+            });
+
+            document.getElementById('copyUrlBtn').addEventListener('click', async () => {
                 const url = await buildGeneratedUrl();
-                fallbackCopyText(url);
-                showToast(t('copiedToast'));
-            } catch (err) {
-                console.error(err);
-                showToast(t('failedGen'));
-            }
-        });
+                try {
+                    await navigator.clipboard.writeText(url);
+                } catch (e) {
+                    const ta = document.createElement('textarea');
+                    ta.value = url;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast(I18N[currentLang].copiedToast);
+            });
 
-        document.getElementById('openTradeBtn').addEventListener('click', async () => {
-            try {
+            document.getElementById('openTradeBtn').addEventListener('click', async () => {
                 const url = await buildGeneratedUrl();
-                window.open(url, '_blank', 'noopener');
-            } catch (err) {
-                console.error(err);
-                showToast(t('failedGen'));
-            }
-        });
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+        }
 
-        // Boot
-        window.addEventListener('DOMContentLoaded', () => {
-            initLeagueSelector();
-            setLanguage(currentLang);
-            selectTablet('irradiated');
+        window.addEventListener('DOMContentLoaded', async () => {
+            setupLeagueControls();
+            setupEvents();
+            applyLanguageUI();
+            await switchTablet('irradiated');
         });
     </script>
 </body>
