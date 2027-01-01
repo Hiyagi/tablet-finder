@@ -11,17 +11,20 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cline x1='22' y1='24' x2='42' y2='24' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='34' x2='42' y2='34' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='22' y1='44' x2='34' y2='44' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
+    <!-- Google Fonts: Cinzel (PoE 2 Display) + Inter & IBM Plex Sans Thai (EN/TH Readable) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM Plex Sans Thai:wght@400;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'IBM Plex Sans Thai', 'sans-serif'],
+                        display: ['Cinzel', 'IBM Plex Sans Thai', 'serif'],
                     }
                 }
             }
@@ -33,13 +36,27 @@
             --accent-rgb: 251, 191, 36;
         }
 
+        html {
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+        }
+
         body {
             background-color: #09090b;
             color: #e4e4e7;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
             background-image: radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 45%);
             min-height: 100vh;
             transition: background-image 0.3s ease;
+        }
+
+        #contentTabsGrid .tab-btn,
+        #utilityTabsGrid .tab-btn {
+            min-height: 46px;
+        }
+
+        .font-display {
+            font-family: 'Cinzel', 'IBM Plex Sans Thai', serif;
         }
 
         /* Custom scrollbar for mod columns */
@@ -189,14 +206,14 @@
             <!-- Left: Title & Subtitle -->
             <div class="min-w-0">
                 <div class="flex items-center gap-2.5">
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white truncate leading-tight">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-white truncate leading-tight">
                         Tablet Trade Finder
                     </h1>
-                    <span class="px-2 py-0.5 text-xs font-semibold rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 shrink-0">
+                    <span class="px-2.5 py-0.5 text-xs sm:text-sm font-semibold rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 shrink-0">
                         v1.0
                     </span>
                 </div>
-                <p id="headerSubtitle" class="text-xs sm:text-sm text-zinc-400 truncate mt-1">
+                <p id="headerSubtitle" class="text-sm sm:text-[15px] text-zinc-400 truncate mt-1">
                     Select Tablet mods to generate Path of Exile 2 Trade search URLs
                 </p>
             </div>
@@ -233,7 +250,7 @@
         <!-- Category 1: Content Tablets -->
         <section>
             <div class="flex items-center justify-between mb-2.5">
-                <h2 id="contentLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <h2 id="contentLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
                     Content Tablets
                 </h2>
             </div>
@@ -245,7 +262,7 @@
         <!-- Category 2: Utility Tablets (Irradiated, Overseer, Unique) -->
         <section>
             <div class="flex items-center justify-between mb-2.5">
-                <h2 id="utilityLabel" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                <h2 id="utilityLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
                     Utility Tablets
                 </h2>
             </div>
@@ -258,11 +275,11 @@
         <section id="uniqueListSection" class="hidden rounded-2xl border border-amber-500/25 bg-zinc-950/70 p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
                 <div class="left-accent-bar">
-                    <h2 id="uniqueLabel" class="text-sm font-semibold text-amber-400">
+                    <h2 id="uniqueLabel" class="font-display text-base sm:text-lg font-bold tracking-wide text-amber-400">
                         Unique Tablets
                     </h2>
                 </div>
-                <span id="uniqueCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                <span id="uniqueCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-500/10 border border-amber-500/30 text-amber-300">
                     10
                 </span>
             </div>
@@ -274,19 +291,19 @@
         <!-- Search & Action Toolbar -->
         <section id="toolbarSection" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
             <div class="relative flex-1 max-w-xl">
-                <svg class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
                 <input id="searchInput" type="text" placeholder="Search mods in this tab..."
-                       class="w-full pl-9 pr-3 py-2 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
+                       class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-2">
-                <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
+                <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
                     0 selected
                 </span>
                 <button id="clearBtn" type="button"
-                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-300 hover:text-white transition">
+                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
                     Clear Selection
                 </button>
             </div>
@@ -298,9 +315,9 @@
             <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-4">
                     <div class="left-accent-bar">
-                        <h3 class="text-base font-semibold text-white">Base Prefix</h3>
+                        <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Prefix</h3>
                     </div>
-                    <span id="prefixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                    <span id="prefixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
                         0 mods
                     </span>
                 </div>
@@ -313,9 +330,9 @@
             <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-4">
                     <div class="left-accent-bar">
-                        <h3 class="text-base font-semibold text-white">Base Suffix</h3>
+                        <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Suffix</h3>
                     </div>
-                    <span id="suffixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                    <span id="suffixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
                         0 mods
                     </span>
                 </div>
@@ -337,31 +354,31 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
             <!-- Left: Selected count & AND/COUNT Toggle (Normal) / Unique Info -->
             <div id="normalFooterControls" class="flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
-                <div class="text-xs sm:text-sm font-medium text-zinc-300">
+                <div class="text-sm sm:text-[15px] font-medium text-zinc-300">
                     <span id="selectedCountNum" class="font-bold text-white">0</span>
                     <span id="selectedCountLabel">selected</span>
                 </div>
 
                 <div class="inline-flex items-center rounded-lg border border-zinc-700 bg-zinc-900 p-0.5">
                     <button id="modeAndBtn" type="button"
-                            class="px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white">
+                            class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition bg-zinc-700 text-white">
                         AND
                     </button>
                     <button id="modeCountBtn" type="button"
-                            class="px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white">
+                            class="px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition text-zinc-400 hover:text-white">
                         COUNT
                     </button>
                 </div>
 
                 <div id="countMinWrapper" class="hidden inline-flex items-center gap-1.5">
-                    <label for="countMinInput" class="text-xs text-zinc-400">Min</label>
+                    <label for="countMinInput" class="text-xs sm:text-sm text-zinc-400">Min</label>
                     <input id="countMinInput" type="number" min="1" value="1"
-                           class="w-14 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white text-center focus:outline-none focus:border-zinc-500">
+                           class="w-16 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white text-center focus:outline-none focus:border-zinc-500">
                 </div>
             </div>
 
-            <div id="uniqueFooterStatus" class="hidden flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-300">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-600/20 text-amber-400 border border-amber-500/40">Unique</span>
+            <div id="uniqueFooterStatus" class="hidden flex items-center gap-2 text-sm sm:text-[15px] font-medium text-zinc-300">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-600/20 text-amber-400 border border-amber-500/40">Unique</span>
                 <span id="uniqueFooterName" class="font-semibold text-white truncate"></span>
             </div>
 
@@ -370,22 +387,22 @@
                 <!-- League Dropdown -->
                 <div class="flex items-center gap-1.5">
                     <select id="leagueSelect" aria-label="League"
-                            class="px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-medium text-zinc-200 focus:outline-none focus:border-zinc-500">
+                            class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-medium text-zinc-200 focus:outline-none focus:border-zinc-500">
                         <!-- Populated from LEAGUES in data.js -->
                     </select>
                     <input id="customLeagueInput" type="text" placeholder="League name..."
-                           class="hidden w-32 sm:w-40 px-2.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500">
+                           class="hidden w-36 sm:w-44 px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500">
                 </div>
 
                 <button id="copyUrlBtn" type="button"
-                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-semibold text-zinc-200 transition">
+                        class="px-4 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-200 transition">
                     Copy URL
                 </button>
 
                 <button id="openTradeBtn" type="button"
-                        class="btn-accent px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                        class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
                     <span id="openTradeLabel">Open PoE 2 Trade</span>
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                         <polyline points="15 3 21 3 21 9"/>
                         <line x1="10" x2="21" y1="14" y2="3"/>
@@ -708,9 +725,9 @@
                 btn.innerHTML = `
                     <span class="flex items-center gap-2 min-w-0">
                         <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tablet.accent}; box-shadow:0 0 8px rgba(${tablet.accentRgb},0.7);"></span>
-                        <span class="text-sm font-semibold truncate">${escapeHtml(tablet.name)}</span>
+                        <span class="text-sm sm:text-[15px] font-semibold truncate">${escapeHtml(tablet.name)}</span>
                     </span>
-                    ${selectedCount > 0 ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-md text-zinc-950 shrink-0" style="background:${tablet.accent}">${selectedCount}</span>` : ''}
+                    ${selectedCount > 0 ? `<span class="px-1.5 py-0.5 text-xs font-bold rounded-md text-zinc-950 shrink-0" style="background:${tablet.accent}">${selectedCount}</span>` : ''}
                 `;
 
                 btn.addEventListener('click', () => switchTablet(tablet.id));
@@ -734,7 +751,7 @@
                 uniqueCardBtn.innerHTML = `
                     <span class="flex items-center gap-2 min-w-0">
                         <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${UNIQUE_THEME.accent}; box-shadow:0 0 8px rgba(${UNIQUE_THEME.accentRgb},0.75);"></span>
-                        <span class="text-sm font-semibold truncate">Unique</span>
+                        <span class="text-sm sm:text-[15px] font-semibold truncate">Unique</span>
                     </span>
                 `;
 
@@ -756,8 +773,8 @@
                     <span class="flex items-center gap-2 min-w-0">
                         <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${unique.accent}; box-shadow:0 0 8px rgba(${unique.accentRgb},0.7);"></span>
                         <span class="min-w-0">
-                            <span class="block text-xs sm:text-sm font-semibold truncate">${escapeHtml(unique.name)}</span>
-                            <span class="block text-[10px] text-zinc-500 truncate">${escapeHtml(unique.baseShort)}</span>
+                            <span class="block text-sm font-semibold truncate">${escapeHtml(unique.name)}</span>
+                            <span class="block text-xs text-zinc-400 truncate">${escapeHtml(unique.baseShort)}</span>
                         </span>
                     </span>
                 `;
@@ -770,18 +787,18 @@
         function createModCard(mod, tablet, tabState) {
             const st = tabState[mod.uid] || { selected: false, min: '', max: '' };
             const card = document.createElement('div');
-            card.className = `mod-card rounded-xl p-3 cursor-pointer select-none ${st.selected ? 'active' : ''}`;
+            card.className = `mod-card rounded-xl p-3.5 cursor-pointer select-none ${st.selected ? 'active' : ''}`;
 
             card.innerHTML = `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <div class="text-xs sm:text-[13px] leading-relaxed text-zinc-200 flex-1">
+                    <div class="text-sm sm:text-[15px] leading-relaxed text-zinc-100 flex-1">
                         ${formatLabelWithHighlight(mod.label)}
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 input-zone">
                         <input type="number" step="any" placeholder="Min" value="${escapeHtml(st.min)}"
-                               class="min-input w-16 px-2 py-1 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-xs text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
+                               class="min-input w-[72px] px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-sm text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
                         <input type="number" step="any" placeholder="Max" value="${escapeHtml(st.max)}"
-                               class="max-input w-16 px-2 py-1 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-xs text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
+                               class="max-input w-[72px] px-2 py-1.5 rounded-lg bg-zinc-950/90 border border-zinc-700/80 text-sm text-white text-center placeholder-zinc-500 focus:outline-none focus:border-zinc-400">
                     </div>
                 </div>
             `;
@@ -882,7 +899,7 @@
             const t = I18N[currentLang];
             const container = document.getElementById('uniqueDetailContainer');
             const modsHtml = (unique.mods || []).map(mod => `
-                <div class="rounded-xl border border-amber-500/20 bg-zinc-900/80 px-4 py-3 text-sm text-zinc-100 leading-relaxed">
+                <div class="rounded-xl border border-amber-500/20 bg-zinc-900/80 px-4 py-3.5 text-sm sm:text-[15px] text-zinc-100 leading-relaxed">
                     ${formatLabelWithHighlight(mod)}
                 </div>
             `).join('');
@@ -891,34 +908,34 @@
                 <div class="rounded-2xl border border-amber-500/35 bg-zinc-950/80 p-5 sm:p-6 shadow-xl" style="box-shadow: 0 0 28px rgba(217, 119, 6, 0.12);">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
                         <div class="left-accent-bar">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h3 class="text-lg sm:text-xl font-bold text-amber-400">${escapeHtml(unique.name)}</h3>
-                                <span class="px-2 py-0.5 text-[11px] font-semibold rounded-md border border-amber-500/35 bg-amber-500/10 text-amber-300">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-amber-400">${escapeHtml(unique.name)}</h3>
+                                <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md border border-amber-500/35 bg-amber-500/10 text-amber-300">
                                     ${escapeHtml(unique.tradeType)}
                                 </span>
                             </div>
                         </div>
-                        <span class="px-3 py-1 rounded-lg text-xs font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300 self-start sm:self-center">
+                        <span class="px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold border border-zinc-800 bg-zinc-900 text-zinc-300 self-start sm:self-center">
                             ${escapeHtml(unique.uses)}
                         </span>
                     </div>
 
                     <div class="mt-4 space-y-4">
                         <div>
-                            <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-1.5">${escapeHtml(t.uniqueImplicitLabel)}</div>
-                            <div class="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-2.5 text-sm text-zinc-300">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">${escapeHtml(t.uniqueImplicitLabel)}</div>
+                            <div class="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm sm:text-[15px] text-zinc-200">
                                 ${escapeHtml(unique.implicit)}
                             </div>
                         </div>
 
                         <div>
-                            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-500/80 mb-2">${escapeHtml(t.uniqueModsLabel)}</div>
-                            <div class="space-y-2">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-amber-500/85 mb-2">${escapeHtml(t.uniqueModsLabel)}</div>
+                            <div class="space-y-2.5">
                                 ${modsHtml}
                             </div>
                         </div>
 
-                        <p class="text-xs text-zinc-400 pt-1">${escapeHtml(t.uniqueHint)}</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 pt-1">${escapeHtml(t.uniqueHint)}</p>
                     </div>
                 </div>
             `;
@@ -1223,5 +1240,7 @@
             await switchTablet('breach');
         });
     </script>
+    <script data-goatcounter="https://hiyagi.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
