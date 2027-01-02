@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=IBM Plex Sans Thai:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -228,6 +228,23 @@
         input[type=number] {
             -moz-appearance: textfield;
         }
+
+        /* Preset chips */
+        .preset-chip {
+            border: 1px solid rgba(63, 63, 70, 0.7);
+            background: rgba(24, 24, 27, 0.85);
+            transition: all 0.16s ease;
+        }
+        .preset-chip:hover {
+            border-color: rgba(var(--btn-rgb), 0.65);
+            background: rgba(var(--btn-rgb), 0.1);
+        }
+        .preset-chip.active {
+            border-color: var(--btn-accent);
+            background: rgba(var(--btn-rgb), 0.16);
+            box-shadow: 0 0 12px rgba(var(--btn-rgb), 0.22);
+            color: #ffffff;
+        }
     </style>
 </head>
 <body class="pb-32 md:pb-24 antialiased selection:bg-zinc-700 selection:text-white">
@@ -343,17 +360,62 @@
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                     </svg>
                     <input id="searchInput" type="text" placeholder="Search mods in this tab..."
-                           class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
+                           class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
+                    <button id="clearSearchBtn" type="button" aria-label="Clear search"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
                 </div>
 
-                <div class="flex items-center justify-between sm:justify-end gap-2">
+                <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
                     <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
                         0 selected
                     </span>
+                    <button id="savePresetBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-200 hover:text-white transition">
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            <line x1="12" y1="7" x2="12" y2="13"/>
+                            <line x1="9" y1="10" x2="15" y2="10"/>
+                        </svg>
+                        <span id="savePresetBtnLabel">Save Preset</span>
+                    </button>
                     <button id="clearBtn" type="button"
                             class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
                         Clear Selection
                     </button>
+                </div>
+            </div>
+
+            <!-- Saved Presets Bar (Shown when user has at least 1 saved preset) -->
+            <div id="presetsBar" class="hidden pb-4 border-b border-zinc-800/75 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span id="presetsBarLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                            My Presets
+                        </span>
+                        <span id="presetsCountBadge" class="px-2 py-0.5 rounded-full text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                            0
+                        </span>
+                    </div>
+                    <div id="presetsScopeToggle" class="hidden inline-flex items-center rounded-lg border border-zinc-800 bg-zinc-900/90 p-0.5">
+                        <button id="presetsScopeAllBtn" type="button"
+                                class="px-2.5 py-0.5 rounded-md text-xs font-semibold transition bg-zinc-700 text-white">
+                            All
+                        </button>
+                        <button id="presetsScopeTabBtn" type="button"
+                                class="px-2.5 py-0.5 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white">
+                            This Tab
+                        </button>
+                    </div>
+                </div>
+                <div id="presetsList" class="flex flex-wrap items-center gap-2">
+                    <!-- Rendered by JS -->
                 </div>
             </div>
 
@@ -463,6 +525,51 @@
         </div>
     </div>
 
+    <!-- Save Preset Modal -->
+    <div id="presetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="presetModalTitle">
+        <div class="w-full max-w-md rounded-2xl border border-zinc-700/80 bg-zinc-950 p-5 sm:p-6 shadow-2xl space-y-4" style="border-top: 2px solid rgba(var(--accent-rgb), 0.85);">
+            <div class="flex items-center justify-between gap-3">
+                <div class="left-accent-bar">
+                    <h3 id="presetModalTitle" class="font-display text-lg font-bold tracking-wide text-white">
+                        Save Preset
+                    </h3>
+                </div>
+                <button id="presetModalCloseBtn" type="button" aria-label="Close"
+                        class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="presetModalSummary" class="flex items-center gap-2.5 rounded-xl border border-zinc-800 bg-zinc-900/75 px-3.5 py-2.5 text-sm text-zinc-200">
+                <!-- Rendered by JS -->
+            </div>
+
+            <form id="presetForm" class="space-y-4">
+                <div>
+                    <label id="presetNameLabel" for="presetNameInput" class="block text-xs sm:text-sm font-medium text-zinc-300 mb-1.5">
+                        Preset Name
+                    </label>
+                    <input id="presetNameInput" type="text" maxlength="40" autocomplete="off"
+                           placeholder="e.g. Breach Boss Farm"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-sm sm:text-[15px] text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button id="presetCancelBtn" type="button"
+                            class="px-4 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
+                        Cancel
+                    </button>
+                    <button id="presetConfirmSaveBtn" type="submit"
+                            class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Game Data (Leagues, Shared Mods & 8 Tablets) -->
     <script src="./data.js"></script>
 
@@ -481,7 +588,25 @@
                 uniqueModsLabel: 'Unique Modifiers',
                 uniqueHint: 'Click Copy URL or Open PoE 2 Trade below to search for this exact Unique Tablet.',
                 searchPlaceholder: 'Search mods in this tab...',
+                clearSearchAria: 'Clear search',
                 clearBtn: 'Clear Selection',
+                savePresetBtn: 'Save Preset',
+                presetsLabel: 'My Presets',
+                presetsFilterAll: 'All',
+                presetsFilterTab: 'This Tab',
+                presetsEmptyTab: 'No presets for this tablet yet.',
+                presetModalTitle: 'Save Preset',
+                presetNameLabel: 'Preset Name',
+                presetNamePlaceholder: 'e.g. Boss Farm, Omen Hunt...',
+                presetCancel: 'Cancel',
+                presetSave: 'Save',
+                presetNeedModsToast: 'Select at least 1 mod before saving a preset.',
+                presetNeedNameToast: 'Please enter a preset name.',
+                presetSavedToast: 'Preset saved!',
+                presetUpdatedToast: 'Preset updated!',
+                presetLoadedToast: 'Loaded preset:',
+                presetDeletedToast: 'Preset deleted.',
+                presetConfirmDelete: 'Delete?',
                 selectedWord: 'selected',
                 modsWord: 'mods',
                 noModsMatch: 'No mods match your search.',
@@ -499,7 +624,25 @@
                 uniqueModsLabel: 'เอฟเฟกต์เฉพาะของ Unique',
                 uniqueHint: 'กดปุ่ม คัดลอก URL หรือ เปิด PoE 2 Trade ด้านล่างเพื่อค้นหา Unique Tablet ชิ้นนี้โดยตรง',
                 searchPlaceholder: 'ค้นหาม็อดในแท็บนี้...',
+                clearSearchAria: 'ล้างคำค้นหา',
                 clearBtn: 'ล้างที่เลือก',
+                savePresetBtn: 'บันทึกพรีเซ็ต',
+                presetsLabel: 'พรีเซ็ตของฉัน',
+                presetsFilterAll: 'ทั้งหมด',
+                presetsFilterTab: 'แท็บนี้',
+                presetsEmptyTab: 'ยังไม่มีพรีเซ็ตสำหรับแท็บเล็ตนี้',
+                presetModalTitle: 'บันทึกพรีเซ็ต',
+                presetNameLabel: 'ชื่อพรีเซ็ต',
+                presetNamePlaceholder: 'เช่น ฟาร์มบอส, หา Omen...',
+                presetCancel: 'ยกเลิก',
+                presetSave: 'บันทึก',
+                presetNeedModsToast: 'กรุณาเลือกอย่างน้อย 1 ม็อดก่อนบันทึกพรีเซ็ต',
+                presetNeedNameToast: 'กรุณาตั้งชื่อพรีเซ็ตก่อนบันทึก',
+                presetSavedToast: 'บันทึกพรีเซ็ตเรียบร้อยแล้ว!',
+                presetUpdatedToast: 'อัปเดตพรีเซ็ตเรียบร้อยแล้ว!',
+                presetLoadedToast: 'โหลดพรีเซ็ต:',
+                presetDeletedToast: 'ลบพรีเซ็ตแล้ว',
+                presetConfirmDelete: 'ลบ?',
                 selectedWord: 'ที่เลือก',
                 modsWord: 'ม็อด',
                 noModsMatch: 'ไม่พบม็อดที่ตรงกับคำค้นหา',
@@ -516,6 +659,7 @@
         const FALLBACK_LEAGUE = typeof DEFAULT_LEAGUE !== 'undefined' ? DEFAULT_LEAGUE : 'Conquerors of Wraeclast';
         const DEFAULT_THEME = { accent: '#fbbf24', accentRgb: '251, 191, 36' };
         const UNIQUE_THEME = { accent: '#f59e0b', accentRgb: '245, 158, 11' };
+        const PRESETS_STORAGE_KEY = 'poe2_tablet_presets_v1';
         let currentLang = 'en';
         let activeTabletId = null;
         let uniqueSectionOpen = false;
@@ -526,6 +670,34 @@
         const decodedModsCache = {};
         const baseQueryCache = {};
         const selectionState = {};
+
+        let savedPresets = [];
+        let activePresetId = null;
+        let presetFilterScope = 'all';
+        let pendingDeletePresetId = null;
+        let pendingDeleteTimer = null;
+
+        function loadPresetsFromStorage() {
+            try {
+                const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+                return parsed.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.tabletId === 'string' && Array.isArray(p.mods));
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function persistPresets() {
+            try {
+                localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(savedPresets));
+            } catch (e) {
+                // Ignore storage quota / privacy mode errors
+            }
+        }
+
+        savedPresets = loadPresetsFromStorage();
 
         /* =========================================================
            5. Utility Helpers
@@ -726,7 +898,17 @@
             document.getElementById('contentLabel').textContent = t.contentLabel;
             document.getElementById('uniqueLabel').textContent = t.uniqueLabel;
             document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+            document.getElementById('clearSearchBtn').setAttribute('aria-label', t.clearSearchAria);
             document.getElementById('clearBtn').textContent = t.clearBtn;
+            document.getElementById('savePresetBtnLabel').textContent = t.savePresetBtn;
+            document.getElementById('presetsBarLabel').textContent = t.presetsLabel;
+            document.getElementById('presetsScopeAllBtn').textContent = t.presetsFilterAll;
+            document.getElementById('presetsScopeTabBtn').textContent = t.presetsFilterTab;
+            document.getElementById('presetModalTitle').textContent = t.presetModalTitle;
+            document.getElementById('presetNameLabel').textContent = t.presetNameLabel;
+            document.getElementById('presetNameInput').placeholder = t.presetNamePlaceholder;
+            document.getElementById('presetCancelBtn').textContent = t.presetCancel;
+            document.getElementById('presetConfirmSaveBtn').textContent = t.presetSave;
             document.getElementById('selectedCountLabel').textContent = t.selectedWord;
             document.getElementById('copyUrlBtn').textContent = t.copyUrl;
             document.getElementById('openTradeLabel').textContent = t.openTrade;
@@ -745,6 +927,7 @@
                 renderUniqueDetail(active);
             } else if (active) {
                 updateSelectedUI();
+                renderPresetsBar();
             }
         }
 
@@ -865,6 +1048,7 @@
                     selectionState[tablet.id][mod.uid] = { selected: false, statId: mod.id, min: '', max: '' };
                 }
                 selectionState[tablet.id][mod.uid].min = minInput.value;
+                clearActivePresetHighlight();
                 if (minInput.value !== '' && !selectionState[tablet.id][mod.uid].selected) {
                     selectionState[tablet.id][mod.uid].selected = true;
                     card.classList.add('active');
@@ -878,6 +1062,7 @@
                     selectionState[tablet.id][mod.uid] = { selected: false, statId: mod.id, min: '', max: '' };
                 }
                 selectionState[tablet.id][mod.uid].max = maxInput.value;
+                clearActivePresetHighlight();
                 if (maxInput.value !== '' && !selectionState[tablet.id][mod.uid].selected) {
                     selectionState[tablet.id][mod.uid].selected = true;
                     card.classList.add('active');
@@ -893,6 +1078,7 @@
                 const next = !selectionState[tablet.id][mod.uid].selected;
                 selectionState[tablet.id][mod.uid].selected = next;
                 card.classList.toggle('active', next);
+                clearActivePresetHighlight();
                 updateSelectedUI();
                 renderTabs();
             });
@@ -1027,9 +1213,17 @@
         }
 
         async function switchTablet(tabletId) {
+            const prevTabletId = activeTabletId;
             activeTabletId = tabletId;
             const tablet = getActiveTablet();
             if (!tablet) return;
+
+            if (prevTabletId !== tabletId) {
+                const activePreset = savedPresets.find(p => p.id === activePresetId);
+                if (activePreset && activePreset.tabletId !== tabletId) {
+                    activePresetId = null;
+                }
+            }
 
             uniqueSectionOpen = Boolean(tablet.isUnique);
             applyTheme(tablet.isUnique ? UNIQUE_THEME : tablet, true);
@@ -1059,7 +1253,327 @@
                 uniqueFooter.classList.add('hidden');
                 await ensureTabletLoaded(tablet);
                 renderModLists();
+                renderPresetsBar();
             }
+        }
+
+        /* =========================================================
+           8.5. User Presets & Search Helpers
+           ========================================================= */
+        function setSearchMode(mode, countMin) {
+            searchMode = mode === 'count' ? 'count' : 'and';
+            const modeAndBtn = document.getElementById('modeAndBtn');
+            const modeCountBtn = document.getElementById('modeCountBtn');
+            const countMinWrapper = document.getElementById('countMinWrapper');
+            const countMinInput = document.getElementById('countMinInput');
+
+            const activeCls = 'px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition bg-zinc-700 text-white';
+            const inactiveCls = 'px-3 py-1 rounded-md text-xs sm:text-sm font-semibold transition text-zinc-400 hover:text-white';
+
+            if (searchMode === 'count') {
+                modeCountBtn.className = activeCls;
+                modeAndBtn.className = inactiveCls;
+                countMinWrapper.classList.remove('hidden');
+            } else {
+                modeAndBtn.className = activeCls;
+                modeCountBtn.className = inactiveCls;
+                countMinWrapper.classList.add('hidden');
+            }
+
+            if (countMin !== undefined && countMin !== null && countMin !== '') {
+                const parsed = Math.max(1, Math.floor(Number(countMin) || 1));
+                countMinInput.value = parsed;
+            }
+        }
+
+        function updateClearSearchBtn() {
+            const input = document.getElementById('searchInput');
+            const btn = document.getElementById('clearSearchBtn');
+            if (!input || !btn) return;
+            const hasValue = input.value.length > 0;
+            btn.classList.toggle('hidden', !hasValue);
+            btn.classList.toggle('flex', hasValue);
+        }
+
+        function clearActivePresetHighlight() {
+            if (!activePresetId) return;
+            activePresetId = null;
+            document.querySelectorAll('#presetsList .preset-chip.active').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('text-zinc-200');
+            });
+        }
+
+        function resetPendingDelete() {
+            if (pendingDeletePresetId) {
+                pendingDeletePresetId = null;
+                clearTimeout(pendingDeleteTimer);
+                pendingDeleteTimer = null;
+            }
+        }
+
+        function renderPresetsBar() {
+            const bar = document.getElementById('presetsBar');
+            const list = document.getElementById('presetsList');
+            const countBadge = document.getElementById('presetsCountBadge');
+            const scopeToggle = document.getElementById('presetsScopeToggle');
+            const scopeAllBtn = document.getElementById('presetsScopeAllBtn');
+            const scopeTabBtn = document.getElementById('presetsScopeTabBtn');
+            const t = I18N[currentLang];
+
+            if (!bar || !list) return;
+
+            if (savedPresets.length === 0) {
+                bar.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+
+            bar.classList.remove('hidden');
+
+            // Show All / This Tab filter only when presets span more than one tablet
+            const distinctTablets = new Set(savedPresets.map(p => p.tabletId));
+            const showScopeToggle = distinctTablets.size > 1;
+            scopeToggle.classList.toggle('hidden', !showScopeToggle);
+            if (!showScopeToggle) {
+                presetFilterScope = 'all';
+            }
+
+            const scopeActiveCls = 'px-2.5 py-0.5 rounded-md text-xs font-semibold transition bg-zinc-700 text-white';
+            const scopeInactiveCls = 'px-2.5 py-0.5 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white';
+            scopeAllBtn.className = presetFilterScope === 'all' ? scopeActiveCls : scopeInactiveCls;
+            scopeTabBtn.className = presetFilterScope === 'tab' ? scopeActiveCls : scopeInactiveCls;
+
+            const filtered = presetFilterScope === 'tab' && activeTabletId
+                ? savedPresets.filter(p => p.tabletId === activeTabletId)
+                : savedPresets;
+
+            countBadge.textContent = `${filtered.length}`;
+            list.innerHTML = '';
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<span class="text-xs text-zinc-500 py-1">${escapeHtml(t.presetsEmptyTab)}</span>`;
+                return;
+            }
+
+            filtered.forEach(preset => {
+                const tablet = TABLETS.find(tb => tb.id === preset.tabletId);
+                if (!tablet) return;
+
+                const isActive = preset.id === activePresetId;
+                const isConfirmingDelete = preset.id === pendingDeletePresetId;
+
+                const chip = document.createElement('div');
+                chip.className = `preset-chip rounded-xl pl-2.5 pr-1.5 py-1.5 inline-flex items-center gap-2 max-w-full cursor-pointer select-none ${isActive ? 'active' : 'text-zinc-200'}`;
+                chip.style.setProperty('--btn-accent', tablet.accent);
+                chip.style.setProperty('--btn-rgb', tablet.accentRgb);
+
+                const modeTag = preset.searchMode === 'count'
+                    ? `<span class="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-zinc-950/80 border border-zinc-700/80 text-zinc-300 shrink-0">C≥${Math.max(1, Number(preset.countMin) || 1)}</span>`
+                    : '';
+
+                const deleteBtnHtml = isConfirmingDelete
+                    ? `<button type="button" class="preset-delete-btn px-2 py-0.5 rounded-lg bg-red-500/90 hover:bg-red-500 text-[11px] font-bold text-white transition shrink-0">${escapeHtml(t.presetConfirmDelete)}</button>`
+                    : `<button type="button" aria-label="Delete preset" class="preset-delete-btn w-6 h-6 rounded-lg inline-flex items-center justify-center text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition shrink-0">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                       </button>`;
+
+                chip.innerHTML = `
+                    <img src="${escapeHtml(tablet.icon)}" alt="" class="w-5 h-5 object-contain shrink-0" loading="lazy">
+                    <span class="text-xs sm:text-sm font-semibold truncate max-w-[180px]" title="${escapeHtml(preset.name)} (${escapeHtml(tablet.name)})">${escapeHtml(preset.name)}</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold text-zinc-950 shrink-0" style="background:${tablet.accent}">${preset.mods.length}</span>
+                    ${modeTag}
+                    ${deleteBtnHtml}
+                `;
+
+                chip.addEventListener('click', () => {
+                    resetPendingDelete();
+                    applyPreset(preset.id);
+                });
+
+                const delBtn = chip.querySelector('.preset-delete-btn');
+                delBtn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    handleDeletePresetClick(preset.id);
+                });
+
+                list.appendChild(chip);
+            });
+        }
+
+        function openSavePresetModal() {
+            const tablet = getActiveTablet();
+            const t = I18N[currentLang];
+            if (!tablet || tablet.isUnique) return;
+
+            const tabState = selectionState[tablet.id] || {};
+            const selectedEntries = Object.entries(tabState).filter(([, v]) => v.selected);
+            if (selectedEntries.length === 0) {
+                showToast(t.presetNeedModsToast);
+                return;
+            }
+
+            const countMinVal = Math.max(1, Math.floor(Number(document.getElementById('countMinInput').value) || 1));
+            const modeText = searchMode === 'count' ? `COUNT (Min ${countMinVal})` : 'AND';
+            const summary = document.getElementById('presetModalSummary');
+            summary.innerHTML = `
+                <img src="${escapeHtml(tablet.icon)}" alt="" class="w-7 h-7 object-contain shrink-0">
+                <div class="min-w-0 flex-1">
+                    <div class="font-semibold text-white truncate">${escapeHtml(tablet.name)}</div>
+                    <div class="text-xs text-zinc-400">${selectedEntries.length} ${escapeHtml(t.modsWord)} • ${escapeHtml(modeText)}</div>
+                </div>
+            `;
+
+            const input = document.getElementById('presetNameInput');
+            const activePreset = savedPresets.find(p => p.id === activePresetId && p.tabletId === tablet.id);
+            input.value = activePreset ? activePreset.name : '';
+
+            const modal = document.getElementById('presetModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                input.focus();
+                input.select();
+            }, 20);
+        }
+
+        function closeSavePresetModal() {
+            const modal = document.getElementById('presetModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function saveCurrentAsPreset() {
+            const tablet = getActiveTablet();
+            const t = I18N[currentLang];
+            if (!tablet || tablet.isUnique) return;
+
+            const nameInput = document.getElementById('presetNameInput');
+            const name = nameInput.value.trim();
+            if (!name) {
+                showToast(t.presetNeedNameToast);
+                nameInput.focus();
+                return;
+            }
+
+            const tabState = selectionState[tablet.id] || {};
+            const mods = Object.entries(tabState)
+                .filter(([, v]) => v.selected)
+                .map(([uid, v]) => ({
+                    uid,
+                    statId: v.statId || (uid.includes(':') ? uid.split(':').slice(1).join(':') : uid),
+                    min: v.min ?? '',
+                    max: v.max ?? ''
+                }));
+
+            if (mods.length === 0) {
+                showToast(t.presetNeedModsToast);
+                closeSavePresetModal();
+                return;
+            }
+
+            const countMin = Math.max(1, Math.floor(Number(document.getElementById('countMinInput').value) || 1));
+
+            // Update existing preset if same name (case-insensitive) on the same tablet
+            const existingIdx = savedPresets.findIndex(
+                p => p.tabletId === tablet.id && p.name.toLowerCase() === name.toLowerCase()
+            );
+
+            let presetId;
+            let wasUpdate = false;
+            if (existingIdx !== -1) {
+                presetId = savedPresets[existingIdx].id;
+                savedPresets[existingIdx] = {
+                    ...savedPresets[existingIdx],
+                    name,
+                    searchMode,
+                    countMin,
+                    mods,
+                    updatedAt: Date.now()
+                };
+                wasUpdate = true;
+            } else {
+                presetId = `p_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                savedPresets.unshift({
+                    id: presetId,
+                    name,
+                    tabletId: tablet.id,
+                    searchMode,
+                    countMin,
+                    mods,
+                    createdAt: Date.now()
+                });
+            }
+
+            activePresetId = presetId;
+            persistPresets();
+            closeSavePresetModal();
+            renderPresetsBar();
+            showToast(wasUpdate ? t.presetUpdatedToast : t.presetSavedToast);
+        }
+
+        async function applyPreset(presetId) {
+            const preset = savedPresets.find(p => p.id === presetId);
+            if (!preset) return;
+            const tablet = TABLETS.find(tb => tb.id === preset.tabletId);
+            if (!tablet) return;
+
+            activePresetId = preset.id;
+            await switchTablet(tablet.id);
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput && searchInput.value) {
+                searchInput.value = '';
+                updateClearSearchBtn();
+            }
+
+            const availableMods = decodedModsCache[tablet.id] || [];
+            const nextState = {};
+
+            (preset.mods || []).forEach(savedMod => {
+                const matched = availableMods.find(m => m.uid === savedMod.uid)
+                    || availableMods.find(m => m.id === savedMod.statId);
+                if (matched) {
+                    nextState[matched.uid] = {
+                        selected: true,
+                        statId: matched.id,
+                        min: savedMod.min ?? '',
+                        max: savedMod.max ?? ''
+                    };
+                }
+            });
+
+            selectionState[tablet.id] = nextState;
+            setSearchMode(preset.searchMode || 'and', preset.countMin || 1);
+            activePresetId = preset.id;
+
+            renderTabs();
+            renderModLists();
+            renderPresetsBar();
+            showToast(`${I18N[currentLang].presetLoadedToast} ${preset.name}`);
+        }
+
+        function handleDeletePresetClick(presetId) {
+            if (pendingDeletePresetId === presetId) {
+                resetPendingDelete();
+                savedPresets = savedPresets.filter(p => p.id !== presetId);
+                if (activePresetId === presetId) {
+                    activePresetId = null;
+                }
+                persistPresets();
+                renderPresetsBar();
+                showToast(I18N[currentLang].presetDeletedToast);
+                return;
+            }
+
+            resetPendingDelete();
+            pendingDeletePresetId = presetId;
+            renderPresetsBar();
+            pendingDeleteTimer = setTimeout(() => {
+                pendingDeletePresetId = null;
+                pendingDeleteTimer = null;
+                renderPresetsBar();
+            }, 3000);
         }
 
         /* =========================================================
@@ -1228,32 +1742,82 @@
                 renderModLists();
             });
 
-            document.getElementById('searchInput').addEventListener('input', renderModLists);
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', () => {
+                updateClearSearchBtn();
+                renderModLists();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                updateClearSearchBtn();
+                renderModLists();
+                searchInput.focus();
+            });
 
             document.getElementById('clearBtn').addEventListener('click', () => {
                 if (!activeTabletId) return;
                 selectionState[activeTabletId] = {};
+                clearActivePresetHighlight();
                 renderTabs();
                 renderModLists();
                 showToast(I18N[currentLang].clearedToast);
             });
 
+            document.getElementById('savePresetBtn').addEventListener('click', openSavePresetModal);
+            document.getElementById('presetModalCloseBtn').addEventListener('click', closeSavePresetModal);
+            document.getElementById('presetCancelBtn').addEventListener('click', closeSavePresetModal);
+            document.getElementById('presetModal').addEventListener('click', e => {
+                if (e.target === e.currentTarget) {
+                    closeSavePresetModal();
+                }
+            });
+            document.getElementById('presetForm').addEventListener('submit', e => {
+                e.preventDefault();
+                saveCurrentAsPreset();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeSavePresetModal();
+                }
+            });
+
+            document.getElementById('presetsScopeAllBtn').addEventListener('click', () => {
+                presetFilterScope = 'all';
+                resetPendingDelete();
+                renderPresetsBar();
+            });
+            document.getElementById('presetsScopeTabBtn').addEventListener('click', () => {
+                presetFilterScope = 'tab';
+                resetPendingDelete();
+                renderPresetsBar();
+            });
+
             const modeAndBtn = document.getElementById('modeAndBtn');
             const modeCountBtn = document.getElementById('modeCountBtn');
-            const countMinWrapper = document.getElementById('countMinWrapper');
+            const countMinInput = document.getElementById('countMinInput');
 
             modeAndBtn.addEventListener('click', () => {
-                searchMode = 'and';
-                modeAndBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white';
-                modeCountBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white';
-                countMinWrapper.classList.add('hidden');
+                setSearchMode('and');
+                clearActivePresetHighlight();
             });
 
             modeCountBtn.addEventListener('click', () => {
-                searchMode = 'count';
-                modeCountBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition bg-zinc-700 text-white';
-                modeAndBtn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold transition text-zinc-400 hover:text-white';
-                countMinWrapper.classList.remove('hidden');
+                setSearchMode('count');
+                clearActivePresetHighlight();
+            });
+
+            countMinInput.addEventListener('input', () => {
+                clearActivePresetHighlight();
+            });
+
+            countMinInput.addEventListener('blur', () => {
+                const raw = Number(countMinInput.value);
+                if (!countMinInput.value || isNaN(raw) || raw < 1) {
+                    countMinInput.value = 1;
+                } else {
+                    countMinInput.value = Math.floor(raw);
+                }
             });
 
             document.getElementById('copyUrlBtn').addEventListener('click', async () => {
