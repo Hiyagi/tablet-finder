@@ -45,7 +45,8 @@
             background-color: #09090b;
             color: #e4e4e7;
             font-family: 'Inter', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-image: radial-gradient(circle at 50% 0%, rgba(var(--accent-rgb), 0.08), transparent 45%);
+            background-image: radial-gradient(ellipse 85% 540px at 50% 0%, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.05) 45%, transparent 75%);
+            background-repeat: no-repeat;
             min-height: 100vh;
             transition: background-image 0.3s ease;
         }
@@ -108,6 +109,23 @@
             color: #ffffff;
         }
 
+        /* Tablet icon themed contour glow */
+        .tablet-icon {
+            filter: drop-shadow(0 0 4px rgba(var(--btn-rgb), 0.55));
+            transition: filter 0.18s ease, transform 0.18s ease;
+        }
+        .tab-btn:hover .tablet-icon {
+            filter: drop-shadow(0 0 7px rgba(var(--btn-rgb), 0.85)) brightness(1.08);
+            transform: scale(1.06);
+        }
+        .tab-btn.active .tablet-icon {
+            filter: drop-shadow(0 0 8px rgba(var(--btn-rgb), 0.95)) drop-shadow(0 0 3px rgba(var(--btn-rgb), 0.7)) brightness(1.12);
+            transform: scale(1.08);
+        }
+        .unique-detail-icon {
+            filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.75)) drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.55));
+        }
+
         /* Left Accent Bar section header */
         .left-accent-bar {
             border-left: 4px solid var(--accent);
@@ -154,13 +172,14 @@
             content: '';
             position: absolute;
             inset: 0;
+            z-index: 0;
             pointer-events: none;
             background: linear-gradient(
                 90deg,
-                rgba(var(--accent-rgb), 0.24) 0%,
-                rgba(var(--accent-rgb), 0.11) 28%,
-                rgba(var(--accent-rgb), 0.03) 55%,
-                transparent 80%
+                rgba(var(--accent-rgb), 0.32) 0%,
+                rgba(var(--accent-rgb), 0.15) 32%,
+                rgba(var(--accent-rgb), 0.05) 58%,
+                transparent 84%
             );
             opacity: 0;
             transition: opacity 0.35s ease;
@@ -171,16 +190,29 @@
             left: 0;
             right: 0;
             bottom: 0;
+            z-index: 0;
             height: 1px;
             pointer-events: none;
             background: linear-gradient(
                 90deg,
-                rgba(var(--accent-rgb), 0.8) 0%,
-                rgba(var(--accent-rgb), 0.28) 38%,
-                transparent 75%
+                rgba(var(--accent-rgb), 0.88) 0%,
+                rgba(var(--accent-rgb), 0.36) 42%,
+                transparent 80%
             );
             opacity: 0;
             transition: opacity 0.35s ease;
+        }
+
+        /* Distinct Mod / Unique workspace container accent top edge + subtle top gradient */
+        .workspace-panel {
+            border-top: 2px solid rgba(var(--accent-rgb), 0.7) !important;
+            background-image: linear-gradient(
+                180deg,
+                rgba(var(--accent-rgb), 0.09) 0%,
+                rgba(var(--accent-rgb), 0.025) 130px,
+                transparent 260px
+            );
+            transition: border-color 0.25s ease;
         }
         .site-header.has-theme::before,
         .site-header.has-theme::after {
@@ -203,19 +235,23 @@
     <!-- Header -->
     <header id="siteHeader" class="site-header sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3">
-            <!-- Left: Title & Subtitle -->
-            <div class="min-w-0">
-                <div class="flex items-center gap-2.5">
-                    <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-white truncate leading-tight">
-                        Tablet Trade Finder
-                    </h1>
-                    <span class="px-2.5 py-0.5 text-xs sm:text-sm font-semibold rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 shrink-0">
-                        v1.0
-                    </span>
+            <!-- Left: Brand Icon + Title & Subtitle -->
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                <img src="./images/PrecursorTabletMasteredDomain.webp" alt="Tablet Trade Finder"
+                     class="w-14 h-14 sm:w-[72px] sm:h-[72px] object-contain shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-wide text-white truncate leading-tight">
+                            Tablet Trade Finder
+                        </h1>
+                        <span class="px-2.5 py-0.5 text-xs sm:text-sm font-semibold rounded-full border border-zinc-700 bg-zinc-900 text-zinc-300 shrink-0">
+                            v1.0
+                        </span>
+                    </div>
+                    <p id="headerSubtitle" class="text-sm sm:text-[15px] text-zinc-400 truncate mt-1">
+                        Select Tablet mods to generate Path of Exile 2 Trade search URLs
+                    </p>
                 </div>
-                <p id="headerSubtitle" class="text-sm sm:text-[15px] text-zinc-400 truncate mt-1">
-                    Select Tablet mods to generate Path of Exile 2 Trade search URLs
-                </p>
             </div>
 
             <!-- Right: Ko-fi + Language Toggle -->
@@ -247,104 +283,112 @@
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
 
-        <!-- Category 1: Content Tablets -->
-        <section>
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 id="contentLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
-                    Content Tablets
-                </h2>
-            </div>
-            <div id="contentTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                <!-- Rendered by JS -->
-            </div>
-        </section>
-
-        <!-- Category 2: Utility Tablets (Irradiated, Overseer, Unique) -->
-        <section>
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 id="utilityLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
-                    Utility Tablets
-                </h2>
-            </div>
-            <div id="utilityTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                <!-- Rendered by JS -->
-            </div>
-        </section>
-
-        <!-- Expandable Unique Tablets Picker (Shown after clicking Unique card) -->
-        <section id="uniqueListSection" class="hidden rounded-2xl border border-amber-500/25 bg-zinc-950/70 p-4 sm:p-5">
-            <div class="flex items-center justify-between mb-3">
-                <div class="left-accent-bar">
-                    <h2 id="uniqueLabel" class="font-display text-base sm:text-lg font-bold tracking-wide text-amber-400">
-                        Unique Tablets
+        <!-- Zone 1: Tablet Selector Panel -->
+        <section aria-label="Tablet Selector" class="rounded-2xl border border-zinc-800/80 bg-zinc-900/45 p-4 sm:p-5 space-y-4 shadow-lg">
+            <!-- Category 1: Content Tablets -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 id="contentLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                        Content Tablets
                     </h2>
                 </div>
-                <span id="uniqueCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-500/10 border border-amber-500/30 text-amber-300">
-                    10
-                </span>
+                <div id="contentTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                    <!-- Rendered by JS -->
+                </div>
             </div>
-            <div id="uniqueTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+
+            <!-- Category 2: Utility Tablets (Irradiated, Overseer, Unique) -->
+            <div class="pt-4 border-t border-zinc-800/65">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 id="utilityLabel" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                        Utility Tablets
+                    </h2>
+                </div>
+                <div id="utilityTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Zone 2A: Expandable Unique Tablets Workspace (Shown after clicking Unique card) -->
+        <section id="uniqueListSection" class="hidden workspace-panel rounded-2xl border border-zinc-800/85 bg-zinc-950/75 p-4 sm:p-6 space-y-5 shadow-xl">
+            <div>
+                <div class="flex items-center justify-between mb-3.5">
+                    <div class="left-accent-bar">
+                        <h2 id="uniqueLabel" class="font-display text-base sm:text-lg font-bold tracking-wide text-amber-400">
+                            Unique Tablets
+                        </h2>
+                    </div>
+                    <span id="uniqueCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                        10
+                    </span>
+                </div>
+                <div id="uniqueTabsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Unique Tablet Detail Card -->
+            <div id="uniqueDetailContainer" class="hidden pt-5 border-t border-zinc-800/75">
                 <!-- Rendered by JS -->
             </div>
         </section>
 
-        <!-- Search & Action Toolbar -->
-        <section id="toolbarSection" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-            <div class="relative flex-1 max-w-xl">
-                <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                </svg>
-                <input id="searchInput" type="text" placeholder="Search mods in this tab..."
-                       class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
-            </div>
+        <!-- Zone 2B: Mod Selection Workspace (Search Toolbar + 2-Column Modifiers) -->
+        <section id="modWorkspaceSection" class="hidden workspace-panel rounded-2xl border border-zinc-800/85 bg-zinc-950/75 p-4 sm:p-6 space-y-5 shadow-xl">
+            <!-- Search & Action Toolbar -->
+            <div id="toolbarSection" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/75">
+                <div class="relative flex-1 max-w-xl">
+                    <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="Search mods in this tab..."
+                           class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 text-sm sm:text-[15px] text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition">
+                </div>
 
-            <div class="flex items-center justify-between sm:justify-end gap-2">
-                <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
-                    0 selected
-                </span>
-                <button id="clearBtn" type="button"
-                        class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
-                    Clear Selection
-                </button>
-            </div>
-        </section>
-
-        <!-- 2-Column Modifiers Layout -->
-        <section id="modifiersContainer" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-            <!-- Left Column: Base Prefix -->
-            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="left-accent-bar">
-                        <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Prefix</h3>
-                    </div>
-                    <span id="prefixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
-                        0 mods
+                <div class="flex items-center justify-between sm:justify-end gap-2">
+                    <span id="activeTabletBadge" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-zinc-800 bg-zinc-900/80 text-zinc-200">
+                        0 selected
                     </span>
-                </div>
-                <div id="prefixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
-                    <!-- Rendered by JS -->
+                    <button id="clearBtn" type="button"
+                            class="px-3.5 py-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition">
+                        Clear Selection
+                    </button>
                 </div>
             </div>
 
-            <!-- Right Column: Base Suffix -->
-            <div class="rounded-2xl border border-zinc-800/80 bg-zinc-950/60 p-4 sm:p-5">
-                <div class="flex items-center justify-between mb-4">
-                    <div class="left-accent-bar">
-                        <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Suffix</h3>
+            <!-- 2-Column Modifiers Layout -->
+            <div id="modifiersContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <!-- Left Column: Base Prefix -->
+                <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="left-accent-bar">
+                            <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Prefix</h3>
+                        </div>
+                        <span id="prefixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                            0 mods
+                        </span>
                     </div>
-                    <span id="suffixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
-                        0 mods
-                    </span>
+                    <div id="prefixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
+                        <!-- Rendered by JS -->
+                    </div>
                 </div>
-                <div id="suffixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
-                    <!-- Rendered by JS -->
+
+                <!-- Right Column: Base Suffix -->
+                <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/35 p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="left-accent-bar">
+                            <h3 class="font-display text-lg font-bold tracking-wide text-white">Base Suffix</h3>
+                        </div>
+                        <span id="suffixCountBadge" class="px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-zinc-900 border border-zinc-800 text-zinc-400">
+                            0 mods
+                        </span>
+                    </div>
+                    <div id="suffixList" class="space-y-2.5 mod-scroll lg:max-h-[62vh] lg:overflow-y-auto lg:pr-1">
+                        <!-- Rendered by JS -->
+                    </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Unique Tablet Detail Card -->
-        <section id="uniqueDetailContainer" class="hidden">
-            <!-- Rendered by JS -->
         </section>
 
     </main>
@@ -471,7 +515,7 @@
            ========================================================= */
         const FALLBACK_LEAGUE = typeof DEFAULT_LEAGUE !== 'undefined' ? DEFAULT_LEAGUE : 'Conquerors of Wraeclast';
         const DEFAULT_THEME = { accent: '#fbbf24', accentRgb: '251, 191, 36' };
-        const UNIQUE_THEME = { accent: '#d97706', accentRgb: '217, 119, 6' };
+        const UNIQUE_THEME = { accent: '#f59e0b', accentRgb: '245, 158, 11' };
         let currentLang = 'en';
         let activeTabletId = null;
         let uniqueSectionOpen = false;
@@ -715,16 +759,19 @@
             TABLETS.forEach(tablet => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${tablet.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
+                btn.className = `tab-btn rounded-xl px-3 py-2 text-left flex items-center justify-between gap-2 ${tablet.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
                 btn.style.setProperty('--btn-accent', tablet.accent);
                 btn.style.setProperty('--btn-rgb', tablet.accentRgb);
 
                 const tabState = selectionState[tablet.id] || {};
                 const selectedCount = Object.values(tabState).filter(v => v.selected).length;
+                const iconHtml = tablet.icon
+                    ? `<img src="${escapeHtml(tablet.icon)}" alt="" class="tablet-icon w-8 h-8 object-contain shrink-0" loading="lazy">`
+                    : `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tablet.accent}; box-shadow:0 0 8px rgba(${tablet.accentRgb},0.7);"></span>`;
 
                 btn.innerHTML = `
-                    <span class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${tablet.accent}; box-shadow:0 0 8px rgba(${tablet.accentRgb},0.7);"></span>
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        ${iconHtml}
                         <span class="text-sm sm:text-[15px] font-semibold truncate">${escapeHtml(tablet.name)}</span>
                     </span>
                     ${selectedCount > 0 ? `<span class="px-1.5 py-0.5 text-xs font-bold rounded-md text-zinc-950 shrink-0" style="background:${tablet.accent}">${selectedCount}</span>` : ''}
@@ -744,13 +791,13 @@
             if (uniqueTablets.length > 0) {
                 const uniqueCardBtn = document.createElement('button');
                 uniqueCardBtn.type = 'button';
-                uniqueCardBtn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${uniqueSectionOpen ? 'active' : 'text-zinc-300'}`;
+                uniqueCardBtn.className = `tab-btn rounded-xl px-3 py-2 text-left flex items-center justify-between gap-2 ${uniqueSectionOpen ? 'active' : 'text-zinc-300'}`;
                 uniqueCardBtn.style.setProperty('--btn-accent', UNIQUE_THEME.accent);
                 uniqueCardBtn.style.setProperty('--btn-rgb', UNIQUE_THEME.accentRgb);
 
                 uniqueCardBtn.innerHTML = `
-                    <span class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${UNIQUE_THEME.accent}; box-shadow:0 0 8px rgba(${UNIQUE_THEME.accentRgb},0.75);"></span>
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        <img src="./images/PrecursorTabletGenericUnique1.webp" alt="" class="tablet-icon w-8 h-8 object-contain shrink-0" loading="lazy">
                         <span class="text-sm sm:text-[15px] font-semibold truncate">Unique</span>
                     </span>
                 `;
@@ -765,13 +812,16 @@
             uniqueTablets.forEach(unique => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `tab-btn rounded-xl px-3.5 py-2.5 text-left flex items-center justify-between gap-2 ${unique.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
+                btn.className = `tab-btn rounded-xl px-3 py-2.5 text-left flex items-center justify-between gap-2 ${unique.id === activeTabletId ? 'active' : 'text-zinc-300'}`;
                 btn.style.setProperty('--btn-accent', unique.accent);
                 btn.style.setProperty('--btn-rgb', unique.accentRgb);
+                const uniqueIconHtml = unique.icon
+                    ? `<img src="${escapeHtml(unique.icon)}" alt="" class="tablet-icon w-9 h-9 object-contain shrink-0" loading="lazy">`
+                    : `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${unique.accent}; box-shadow:0 0 8px rgba(${unique.accentRgb},0.7);"></span>`;
 
                 btn.innerHTML = `
-                    <span class="flex items-center gap-2 min-w-0">
-                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${unique.accent}; box-shadow:0 0 8px rgba(${unique.accentRgb},0.7);"></span>
+                    <span class="flex items-center gap-2.5 min-w-0">
+                        ${uniqueIconHtml}
                         <span class="min-w-0">
                             <span class="block text-sm font-semibold truncate">${escapeHtml(unique.name)}</span>
                             <span class="block text-xs text-zinc-400 truncate">${escapeHtml(unique.baseShort)}</span>
@@ -907,7 +957,8 @@
             container.innerHTML = `
                 <div class="rounded-2xl border border-amber-500/35 bg-zinc-950/80 p-5 sm:p-6 shadow-xl" style="box-shadow: 0 0 28px rgba(217, 119, 6, 0.12);">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-800/80">
-                        <div class="left-accent-bar">
+                        <div class="left-accent-bar flex items-center gap-3">
+                            ${unique.icon ? `<img src="${escapeHtml(unique.icon)}" alt="${escapeHtml(unique.name)}" class="unique-detail-icon w-12 h-12 object-contain shrink-0">` : ''}
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <h3 class="font-display text-xl sm:text-2xl font-bold tracking-wide text-amber-400">${escapeHtml(unique.name)}</h3>
                                 <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md border border-amber-500/35 bg-amber-500/10 text-amber-300">
@@ -949,20 +1000,18 @@
             if (current && !current.isUnique) {
                 activeTabletId = null;
             }
-            applyTheme(UNIQUE_THEME);
+            applyTheme(UNIQUE_THEME, true);
             renderTabs();
 
             const uniqueListSection = document.getElementById('uniqueListSection');
-            const toolbar = document.getElementById('toolbarSection');
-            const modifiersContainer = document.getElementById('modifiersContainer');
+            const modWorkspace = document.getElementById('modWorkspaceSection');
             const uniqueContainer = document.getElementById('uniqueDetailContainer');
             const mainFooter = document.getElementById('mainFooter');
             const normalFooter = document.getElementById('normalFooterControls');
             const uniqueFooter = document.getElementById('uniqueFooterStatus');
 
             uniqueListSection.classList.remove('hidden');
-            toolbar.classList.add('hidden');
-            modifiersContainer.classList.add('hidden');
+            modWorkspace.classList.add('hidden');
 
             const active = getActiveTablet();
             if (active && active.isUnique) {
@@ -983,12 +1032,11 @@
             if (!tablet) return;
 
             uniqueSectionOpen = Boolean(tablet.isUnique);
-            applyTheme(tablet);
+            applyTheme(tablet.isUnique ? UNIQUE_THEME : tablet, true);
             renderTabs();
 
             const uniqueListSection = document.getElementById('uniqueListSection');
-            const toolbar = document.getElementById('toolbarSection');
-            const modifiersContainer = document.getElementById('modifiersContainer');
+            const modWorkspace = document.getElementById('modWorkspaceSection');
             const uniqueContainer = document.getElementById('uniqueDetailContainer');
             const mainFooter = document.getElementById('mainFooter');
             const normalFooter = document.getElementById('normalFooterControls');
@@ -998,16 +1046,14 @@
 
             if (tablet.isUnique) {
                 uniqueListSection.classList.remove('hidden');
-                toolbar.classList.add('hidden');
-                modifiersContainer.classList.add('hidden');
+                modWorkspace.classList.add('hidden');
                 uniqueContainer.classList.remove('hidden');
                 normalFooter.classList.add('hidden');
                 uniqueFooter.classList.remove('hidden');
                 renderUniqueDetail(tablet);
             } else {
                 uniqueListSection.classList.add('hidden');
-                toolbar.classList.remove('hidden');
-                modifiersContainer.classList.remove('hidden');
+                modWorkspace.classList.remove('hidden');
                 uniqueContainer.classList.add('hidden');
                 normalFooter.classList.remove('hidden');
                 uniqueFooter.classList.add('hidden');
@@ -1241,6 +1287,6 @@
         });
     </script>
     <script data-goatcounter="https://hiyagi.goatcounter.com/count"
-            async src="//gc.zgo.at/count.js"></script>
+            async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
